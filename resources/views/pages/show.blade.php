@@ -48,7 +48,12 @@
                 <div class="-mt-12">
             @endif
 
-            <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full p-1" style="{{ $accentGradient }}">
+            {{-- `relative z-10`: the ring is this box's own background, and an
+                 unpositioned block paints its background BEFORE inline replaced
+                 content — so with a banner the -mt-12 overlap put the cover image
+                 on top of the upper half of the ring. Its own stacking context
+                 lifts the ring (and the initial placeholder) above the banner. --}}
+            <div data-avatar-ring class="relative z-10 mx-auto flex h-24 w-24 items-center justify-center rounded-full p-1" style="{{ $accentGradient }}">
                 @if ($page->avatar_path)
                     <img src="{{ Storage::url($page->avatar_path) }}" alt=""
                          class="h-full w-full rounded-full object-cover">
@@ -142,30 +147,31 @@
             </nav>
         @endif
 
+        {{-- Wraps instead of squeezing: the row is wider than max-w-md in every
+             language, and a nowrap flex row overflowed both edges on a phone
+             while "Create yours" broke into three lines on desktop. Each item is
+             whitespace-nowrap so it moves whole to the next line, and the gap is
+             the separator — a "·" would dangle at the start or end of a line. --}}
         <footer @class([
-            'mt-auto flex items-center justify-center gap-3 pt-14 text-center text-sm',
+            'mt-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-14 text-center text-sm',
             'text-neutral-500 dark:text-neutral-400' => $customBg === null,
             'text-white/70' => $lightInk,
             'text-neutral-600' => $customBg !== null && ! $lightInk,
         ])>
-            <a href="{{ config('nexo.attribution.url') }}" rel="noopener" class="transition hover:opacity-70">
+            <a href="{{ config('nexo.attribution.url') }}" rel="noopener" class="whitespace-nowrap transition hover:opacity-70">
                 {{ config('nexo.attribution.label') }}
             </a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ route('home') }}" class="transition hover:opacity-70">
+            <a href="{{ route('home') }}" class="whitespace-nowrap transition hover:opacity-70">
                 {{ __('Create yours') }}
             </a>
-            <span aria-hidden="true">·</span>
-            <x-language-switcher class="gap-1.5" />
-            <span aria-hidden="true">·</span>
+            <x-language-switcher class="gap-1.5 whitespace-nowrap" />
             {{-- Privacy only (not the whole legal pair): this page is where the
                  cookieless click measurement happens, so its visitors are the
                  people the policy is about. The owner-facing chrome carries both. --}}
-            <a href="{{ route('legal.privacy') }}" class="transition hover:opacity-70">
+            <a href="{{ route('legal.privacy') }}" class="whitespace-nowrap transition hover:opacity-70">
                 {{ __('Privacy') }}
             </a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ route('report.create', $page->username) }}" rel="nofollow" class="transition hover:opacity-70">
+            <a href="{{ route('report.create', $page->username) }}" rel="nofollow" class="whitespace-nowrap transition hover:opacity-70">
                 {{ __('Report') }}
             </a>
         </footer>

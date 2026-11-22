@@ -180,3 +180,84 @@ test('the social footer is omitted when there are no social links', function () 
         ->assertOk()
         ->assertDontSee('Social profiles');
 });
+
+/**
+ * Parse a rendered public page for structural assertions (class lists of a
+ * given element), which assertSee() cannot express without brittle regexes.
+ */
+function publicPageXPath(string $html): DOMXPath
+{
+    $dom = new DOMDocument;
+    libxml_use_internal_errors(true); // HTML5 tags (header, nav, main) are unknown to libxml
+    $dom->loadHTML($html);
+    libxml_clear_errors();
+
+    return new DOMXPath($dom);
+}
+
+/** @return list<string> */
+function classesOf(DOMNode $node): array
+{
+    return $node instanceof DOMElement
+        ? array_values(array_filter(explode(' ', $node->getAttribute('class'))))
+        : [];
+}
+
+test('with a banner, the avatar ring stacks above the cover image', function (?string $avatar) {
+    // The ring is the wrapper's own background. Unpositioned, that background
+    // paints before the banner <img> and the -mt-12 overlap hides its top half;
+    // `relative z-10` gives the wrapper its own stacking context above it.
+    $page = Page::factory()->create([
+        'banner_path' => 'banners/hero.png',
+        'avatar_path' => $avatar,
+    ]);
+
+    $xpath = publicPageXPath((string) $this->get('/'.$page->username)->assertOk()->getContent());
+    $ring = $xpath->query('//header//*[@data-avatar-ring]');
+
+    expect($ring->length)->toBe(1)
+        ->and($xpath->query('//header/img')->length)->toBe(1)
+        ->and(classesOf($ring->item(0)))->toContain('relative', 'z-10');
+})->with([
+    'uploaded avatar' => ['avatars/me.png'],
+    'initial placeholder' => [null],
+]);
+
+test('without a banner the ring still wraps the avatar or the initial', function (?string $avatar) {
+    $page = Page::factory()->create(['username' => 'zoe', 'banner_path' => null, 'avatar_path' => $avatar]);
+
+    $xpath = publicPageXPath((string) $this->get('/zoe')->assertOk()->getContent());
+
+    expect($xpath->query('//header/img')->length)->toBe(0)
+        ->and($xpath->query('//header/*[@data-avatar-ring]')->length)->toBe(1)
+        ->and($avatar === null
+            ? trim($xpath->query('//*[@data-avatar-ring]/div')->item(0)?->textContent ?? '')
+            : $xpath->query('//*[@data-avatar-ring]/img')->length)
+        ->toBe($avatar === null ? 'z' : 1);
+})->with([
+    'uploaded avatar' => ['avatars/me.png'],
+    'initial placeholder' => [null],
+]);
+
+test('the public footer wraps and never breaks an item in two', function () {
+    config(['nexo.attribution.label' => 'powered by alvarocdev.com']);
+    $page = Page::factory()->create();
+
+    $xpath = publicPageXPath((string) $this->get('/'.$page->username)->assertOk()->getContent());
+    $footer = $xpath->query('//main/footer')->item(0);
+
+    expect($footer)->not->toBeNull()
+        ->and(classesOf($footer))->toContain('flex-wrap');
+
+    // Every item (attribution, "Create yours", the language switcher, Privacy,
+    // Report) moves to the next line whole instead of breaking inside — what
+    // split "Create yours" in three lines on desktop.
+    $items = $xpath->query('./*', $footer);
+    expect($items->length)->toBe(5);
+    foreach ($items as $item) {
+        expect(classesOf($item))->toContain('whitespace-nowrap');
+    }
+
+    // The gap is the separator: a "·" would dangle at the edge of a wrapped line.
+    expect($footer->textContent)->not->toContain('·');
+});
