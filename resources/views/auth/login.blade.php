@@ -18,14 +18,17 @@
          password sign-in below will offer to join that Nexo ID. --}}
     <x-nexo-sso.link-notice class="mb-4" />
 
-    <x-nexo-sign-in-options>
+    {{-- Back from «I already have an account with another email» (transition):
+         they came to type a password, so the fold opens with the email field
+         focused (nexo-sso-client v2.2). --}}
+    <x-nexo-sign-in-options :password-open="\App\Services\NexoSso\NexoSsoNewAccount::awaitsPasswordSignIn(request())">
         <form method="POST" action="{{ route('login') }}" class="mt-4">
             @csrf
 
             <!-- Email Address -->
             <div>
                 <x-input-label for="email" :value="__('Email')" />
-                <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required :autofocus="! $ssoFirst" autocomplete="username" />
+                <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required :autofocus="! $ssoFirst || \App\Services\NexoSso\NexoSsoNewAccount::awaitsPasswordSignIn(request())" autocomplete="username" />
                 <x-input-error :messages="$errors->get('email')" class="mt-2" />
             </div>
 

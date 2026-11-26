@@ -234,6 +234,10 @@ test('«Primera vez» → «Ya tengo una cuenta con otro email» → the passwor
     $this->post('/login', ['email' => 'laherreria@example.com', 'password' => 'secret-password'])
         ->assertRedirect(route('nexo-sso.link.confirm'));
     expect($user->fresh()->nexo_id_sub)->toBeNull();
+    $this->get(route('nexo-sso.link.confirm').'?lang=es')->assertOk()
+        ->assertSee('¿Unir esta cuenta a Nexo ID?')
+        ->assertSee('laherreria@example.com')
+        ->assertSee('alvaro@nexo.example');
 
     $this->post(route('nexo-sso.link.confirm.store'), ['choice' => 'link'])->assertRedirect();
 
@@ -288,20 +292,84 @@ test('a reset link mailed before the account was linked no longer brings the pas
     expect(Hash::check('secret-password', $user->fresh()->password))->toBeTrue();
 });
 
-test('the local sign-up is closed: the GET goes to Nexo ID\'s and the POST is gone', function (): void {
-    $this->get('/register')->assertRedirect('https://nexoid.test/register');
+test('the local sign-up is closed: the GET goes to Nexo ID\'s sign-up through this tool and the POST is gone', function (): void {
+    // An old «Crear cuenta» bookmark comes back to Links too (sso-client v2.2).
+    $this->get('/register')->assertRedirect(route('nexo-sso.enter', ['to' => '/dashboard', 'signup' => 1]));
     $this->post('/register', ['name' => 'X', 'username' => 'xyz', 'email' => 'x@example.com', 'password' => 'secret-password-1', 'password_confirmation' => 'secret-password-1'])
         ->assertNotFound();
 
     expect(User::query()->where('email', 'x@example.com')->exists())->toBeFalse();
 });
 
-test('the landing sends «Crea tu página» to Nexo ID\'s sign-up and «Iniciar sesión» to the login', function (): void {
+test('the landing sends «Crea tu página» and «Crear cuenta» to Nexo ID\'s sign-up through this tool, and «Iniciar sesión» to the login', function (): void {
     $html = (string) $this->get('/?lang=es')->assertOk()->getContent();
+    $signUp = e(route('nexo-sso.enter', ['to' => '/dashboard', 'signup' => 1]));
 
-    expect($html)->toContain('href="https://nexoid.test/register"')
+    // «Crea tu página» twice (hero and closing), «Crear cuenta» in the phone sheet.
+    expect(substr_count($html, 'href="'.$signUp.'"'))->toBeGreaterThanOrEqual(3)
+        ->and($html)->toContain('Crea tu página')
+        ->toContain('Crear cuenta')
         ->toContain('href="'.route('login').'"')
-        ->not->toContain('href="'.url('/register').'"');
+        ->not->toContain('href="'.url('/register').'"')
+        ->not->toContain('nexoid.test/register');
+});
+
+test('«Crea tu página» → Nexo ID\'s sign-up → «¿Primera vez?» → «Crear mi cuenta» → the dashboard of a new page', function (): void {
+    transitionAccount(); // a real account with another email: never touched
+
+    $html = (string) $this->get('/?lang=es')->assertOk()->getContent();
+    preg_match('/<a class="nexo-btn nexo-btn--primary" href="([^"]+)">Crea tu página<\/a>/', $html, $cta);
+    expect($cta[1] ?? null)->not->toBeNull('The landing has no «Crea tu página».');
+
+    // The tool asks Nexo ID for its sign-up screen, and for the way back.
+    $authorize = $this->get(html_entity_decode($cta[1]));
+    $location = (string) $authorize->headers->get('Location');
+    expect($location)->toStartWith('https://nexoid.test/oauth/authorize?')
+        ->and(nexoSsoAuthorizeQuery($authorize)['prompt'] ?? null)->toBe('create');
+
+    // Nexo ID created the account and verified its email; it matches nobody here.
+    transitionAnswerAs(['sub' => 'nexo-sub-new', 'sid' => 'sid-new', 'email' => 'nueva@nexo.example', 'email_verified' => true, 'name' => 'Nueva Tienda'], $authorize);
+    transitionCallback($this, $authorize)->assertRedirect(route('nexo-sso.new-account'));
+    $this->get(route('nexo-sso.new-account').'?lang=es')->assertOk()
+        ->assertSee('¿Primera vez en Nexo Links?')
+        ->assertSee('Crear mi cuenta');
+
+    $this->post(route('nexo-sso.new-account.store'), ['choice' => 'create'])->assertRedirect('/dashboard');
+
+    $created = User::query()->where('nexo_id_sub', 'nexo-sub-new')->firstOrFail();
+    $this->assertAuthenticatedAs($created);
+    expect($created->page)->not->toBeNull()
+        ->and($created->page->isPublished())->toBeFalse()
+        ->and(User::query()->count())->toBe(2);
+    $this->get('/dashboard?lang=es')->assertOk();
+});
+
+test('the login opens the password fold only for whoever chose «Ya tengo una cuenta con otro email»', function (): void {
+    $fold = function (string $html): string {
+        preg_match('/<details[^>]*data-nexo-password-fold[^>]*>/', $html, $tag);
+
+        return $tag[0] ?? '';
+    };
+
+    // A plain visit: folded, Nexo ID first.
+    expect($fold((string) $this->get('/login')->assertOk()->getContent()))->not->toBe('')->not->toMatch('/\sopen\b/');
+
+    // Back from «¿Primera vez?» → «Ya tengo una cuenta con otro email».
+    transitionAnswerAs(['sub' => 'nexo-sub-4', 'email' => 'alvaro@nexo.example', 'email_verified' => true]);
+    nexoSsoCallback($this, mode: NexoSsoFlows::INTERACTIVE, return: '/dashboard')->assertRedirect(route('nexo-sso.new-account'));
+
+    // Landing on «¿Primera vez?» without choosing opens nothing yet.
+    expect($fold((string) $this->get('/login')->assertOk()->getContent()))->not->toMatch('/\sopen\b/');
+
+    $this->post(route('nexo-sso.new-account.store'), ['choice' => 'existing'])->assertRedirect(route('login'));
+    $html = (string) $this->get('/login?lang=es')->assertOk()->getContent();
+    expect($fold($html))->toMatch('/\sopen\b/')
+        ->and($html)->toMatch('/<input[^>]*id="email"[^>]*autofocus/')
+        ->toContain('data-nexo-sso-link-notice');
+
+    // Its 15 minutes over, the login is folded again.
+    $this->travel(16)->minutes();
+    expect($fold((string) $this->get('/login')->assertOk()->getContent()))->not->toMatch('/\sopen\b/');
 });
 
 test('the day after NEXO_AUTH_TRANSITION_UNTIL it behaves as sso', function (): void {

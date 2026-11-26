@@ -88,6 +88,29 @@ cd ~/dev-environment && docker compose up -d mysql mailpit  # shared services fi
 
 ## Accumulated context
 
+- **2026-11-26** — **Unified experience, F3 batch 3: templates v2.2** (`nexo-ui`, `nexo-sso-client`;
+  reference consumers nexotools and nexoshort). Every identical file is byte-identical again,
+  including the three that carried this app's «Perfil» patch (`NexoChrome`, account menu, sheet:
+  the template took it as `account_route`). What v2.2 brings here:
+  (a) **«Crear cuenta» comes back to Links**: the landing's «Crea tu página» and the sheet's
+  «Crear cuenta» use `NexoChrome::signUpUrl()` = `/auth/nexo/enter?to=/dashboard&signup=1` →
+  Nexo ID's sign-up (`prompt=create`, the flow waits 1 h) → «¿Primera vez en Nexo Links?» →
+  «Crear mi cuenta» → the dashboard of a new, unpublished page. An old `GET /register` bookmark
+  goes the same way in transition (`EnsureLocalAuth`). With a Nexo ID that predates
+  `prompt=create` it degrades to its login, which offers «Crear cuenta» and keeps the way back.
+  (b) **The password fold opens by itself** for whoever chose «Ya tengo una cuenta con otro
+  email» (the login passes `NexoSsoNewAccount::awaitsPasswordSignIn(request())` to
+  `<x-nexo-sign-in-options :password-open>`, and focuses the email field): the 15 real
+  password accounts reach «¿Unir esta cuenta a Nexo ID?» without one more click.
+  (c) The «Nexo ID was linked» mail says the template's reference text (pinned literally, every
+  mode × way × language, in `NexoIdLinkedMailTest`). (d) AC-LINK-4 says what to do (write to
+  `NEXO_SUPPORT_EMAIL` when it is real) and the screens name the tool with the chrome's brand
+  (`NexoSsoApp`). (e) Menus: Enter/click focuses the first item, Tab leaves an open menu without
+  losing the focus. (f) The public page: the identical `<x-nexo-public-footer>` now links Privacy
+  and Terms, so the page's own row keeps only the attribution and «Report» (one «Privacy» per
+  page); the page content and its cache are untouched. (g) `lang/es/legal.php` lost its two
+  voseos («entrás», «aceptás»; `LegalToneTest`).
+
 - **2026-11-26** — **Unified experience, F3 batch 2: session v2.1 (transition), chrome v2.1, D8,
   OperatorAlerts.** Copied from the standards templates (`~/alvaro/templates/nexo-sso-client`,
   `nexo-ui`, `nexo-ops`; references: nexoshort for the session, nexotools for the chrome,

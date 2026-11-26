@@ -40,7 +40,7 @@ return [
             ],
             [
                 'h' => 'Cookies',
-                'p' => 'Solo las necesarias para que la web funcione: la de sesión y la de protección de formularios (que se emiten cuando entrás a tu cuenta), y dos que recuerdan tu preferencia de idioma y de tema claro/oscuro. Estas dos últimas viajan sin cifrar y con alcance al dominio padre a propósito, para que tu elección se respete en todas las herramientas Nexo; no llevan datos personales. Ninguna sirve para publicidad ni para seguimiento, y por eso no verás un banner de consentimiento.',
+                'p' => 'Solo las necesarias para que la web funcione: la de sesión y la de protección de formularios (que se emiten cuando entras a tu cuenta), y dos que recuerdan tu preferencia de idioma y de tema claro/oscuro. Estas dos últimas viajan sin cifrar y con alcance al dominio padre a propósito, para que tu elección se respete en todas las herramientas Nexo; no llevan datos personales. Ninguna sirve para publicidad ni para seguimiento, y por eso no verás un banner de consentimiento.',
             ],
             [
                 'h' => 'Mientras tienes la sesión abierta',
@@ -75,7 +75,7 @@ return [
 
     'terms' => [
         'title' => 'Términos de uso',
-        'intro' => 'Al usar esta instancia de Nexo Links aceptás lo que sigue. Es un servicio gratuito, ofrecido tal cual está.',
+        'intro' => 'Al usar esta instancia de Nexo Links aceptas lo que sigue. Es un servicio gratuito, ofrecido tal cual está.',
         'sections' => [
             [
                 'h' => 'Qué es el servicio',

@@ -249,11 +249,11 @@ test('the page links wrap and never break an item in two', function () {
     expect($footer)->not->toBeNull()
         ->and(classesOf($footer))->toContain('flex-wrap');
 
-    // Every item (attribution, Privacy, Report) moves to the next line whole
-    // instead of breaking inside. Language and theme live in the family's
-    // public footer under <main> since D8.
+    // Every item (attribution, Report) moves to the next line whole instead
+    // of breaking inside. Language and theme live in the family's public
+    // footer under <main> since D8, and Privacy and Terms too since nexo-ui v2.2.
     $items = $xpath->query('./*', $footer);
-    expect($items->length)->toBe(3);
+    expect($items->length)->toBe(2);
     foreach ($items as $item) {
         expect(classesOf($item))->toContain('whitespace-nowrap');
     }

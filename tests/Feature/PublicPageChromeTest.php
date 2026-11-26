@@ -134,7 +134,7 @@ test('the public footer follows the ink of a background the owner picked', funct
         ->and($ink('normal'))->toBe('theme');
 });
 
-test('the page\'s own row (attribution, Privacy, Report) has 44px targets and AA ink on the default background', function (): void {
+test('the page\'s own row (attribution, Report) has 44px targets and AA ink on the default background', function (): void {
     publicChromePage();
     config(['nexo.attribution.url' => 'https://example.com', 'nexo.attribution.label' => 'powered by example.com']);
 
@@ -146,8 +146,27 @@ test('the page\'s own row (attribution, Privacy, Report) has 44px targets and AA
 
     // neutral-500 on neutral-100 is 4.35:1, under WCAG AA for this text size.
     expect($nav[0])->toContain('text-neutral-600')->not->toContain('text-neutral-500')
-        ->and($classes[1])->toHaveCount(3);
+        ->and($classes[1])->toHaveCount(2);
     foreach ($classes[1] as $class) {
         expect($class)->toContain('min-h-11');
     }
 });
+
+test('Privacy and Terms are one tap away, once each, in the public footer (nexo-ui v2.2)', function (string $locale, string $privacy, string $terms): void {
+    publicChromePage();
+
+    $html = (string) $this->get('/laherreria?lang='.$locale)->assertOk()->getContent();
+    preg_match('/<footer[^>]*data-nexo-public-footer.*?<\/footer>/s', $html, $footer);
+
+    expect($footer[0] ?? '')->toContain('href="'.route('legal.privacy').'"')
+        ->toContain('href="'.route('legal.terms').'"')
+        ->toContain($privacy)
+        ->toContain($terms)
+        // The page's own row no longer repeats it: one «Privacy» per page.
+        ->and(substr_count($html, 'href="'.route('legal.privacy').'"'))->toBe(1)
+        ->and(substr_count($html, 'href="'.route('legal.terms').'"'))->toBe(1);
+})->with([
+    ['en', 'Privacy', 'Terms'],
+    ['es', 'Privacidad', 'Términos'],
+    ['pt', 'Privacidade', 'Termos'],
+]);

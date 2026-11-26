@@ -164,10 +164,11 @@
             </nav>
         @endif
 
-        {{-- What a visitor of this page may need from the instance: its
-             privacy policy (this page is where the cookieless click measurement
-             happens, so its visitors are the people the policy is about), the
-             report form, and the operator's attribution. Wraps instead of
+        {{-- What a visitor of this page may need from the instance: the
+             report form and the operator's attribution. The privacy policy
+             (this page is where the cookieless click measurement happens, so
+             its visitors are the people the policy is about) and the terms are
+             in the public footer below since nexo-ui v2.2, once. Wraps instead of
              squeezing: each item is whitespace-nowrap so it moves whole to the
              next line, and the gap is the separator. Each link is a 44px target
              (min-h-11) and neutral-600 on the light theme: neutral-500 on
@@ -183,9 +184,6 @@
                     {{ config('nexo.attribution.label') }}
                 </a>
             @endif
-            <a href="{{ route('legal.privacy') }}" class="inline-flex min-h-11 items-center whitespace-nowrap transition hover:opacity-70">
-                {{ __('Privacy') }}
-            </a>
             <a href="{{ route('report.create', $page->username) }}" rel="nofollow" class="inline-flex min-h-11 items-center whitespace-nowrap transition hover:opacity-70">
                 {{ __('Report') }}
             </a>
