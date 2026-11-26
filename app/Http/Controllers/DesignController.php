@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateDesignRequest;
+use App\Models\Link;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -18,6 +19,14 @@ class DesignController extends Controller
         return view('design', [
             'page' => $page,
             'themes' => config('nexo.themes'),
+            // What the live preview sketches under the header: the first links
+            // a visitor sees right now, with their highlight.
+            'previewLinks' => $page->links
+                ->filter(fn (Link $link): bool => $link->isPublished())
+                ->take(3)
+                ->map(fn (Link $link): array => ['title' => $link->title, 'highlighted' => (bool) $link->is_highlighted])
+                ->values()
+                ->all(),
         ]);
     }
 

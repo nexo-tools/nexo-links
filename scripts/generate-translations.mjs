@@ -403,6 +403,22 @@ const nexo = {
             'Haz clic aquí para reenviar el correo de verificación.',
         'A new verification link has been sent to your email address.':
             'Te enviamos un nuevo enlace de verificación a tu correo.',
+
+        // Design: live preview and the unsaved-changes guard (H-nexolinks-10).
+        'Preview':
+            'Vista previa',
+        'Show preview':
+            'Ver vista previa',
+        'Hide preview':
+            'Ocultar vista previa',
+        'A sketch of your page with the changes you have not saved yet.':
+            'Un boceto de tu página con los cambios que todavía no guardaste.',
+        'Page header':
+            'Encabezado de la página',
+        'You have unsaved changes.':
+            'Tienes cambios sin guardar.',
+        'Discard changes':
+            'Descartar cambios',
     },
     pt: {
         'If it was not you, write to us now: whoever changed it can already receive everything we send about this account.':
@@ -780,6 +796,22 @@ const nexo = {
             'Clique aqui para reenviar o e-mail de verificação.',
         'A new verification link has been sent to your email address.':
             'Enviamos um novo link de verificação para o seu e-mail.',
+
+        // Design: live preview and the unsaved-changes guard (H-nexolinks-10).
+        'Preview':
+            'Pré-visualização',
+        'Show preview':
+            'Ver pré-visualização',
+        'Hide preview':
+            'Ocultar pré-visualização',
+        'A sketch of your page with the changes you have not saved yet.':
+            'Um esboço da sua página com as mudanças que você ainda não salvou.',
+        'Page header':
+            'Cabeçalho da página',
+        'You have unsaved changes.':
+            'Você tem alterações não salvas.',
+        'Discard changes':
+            'Descartar alterações',
     },
 };
 

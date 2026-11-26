@@ -472,7 +472,7 @@
     "Poland": "Polonia",
     "Portugal": "Portugal",
     "Press / to search": "Presione / para buscar",
-    "Preview": "Previsualizar",
+    "Preview": "Vista previa",
     "Previewing": "Vista previa",
     "Previous": "Previo",
     "Privacy Policy": "Política de Privacidad",
@@ -1014,5 +1014,11 @@
     "Your Nexo ID account": "Tu cuenta Nexo ID",
     "What you change there shows up here the next time you sign in.": "Lo que cambies ahí se ve aquí la próxima vez que inicies sesión.",
     "This deletes your page, your links and your numbers in :app, for good. Your Nexo ID account stays as it is.": "Esto borra para siempre tu página, tus links y tus números en :app. Tu cuenta Nexo ID sigue igual.",
-    "Type :phrase to confirm.": "Escribe :phrase para confirmar."
+    "Type :phrase to confirm.": "Escribe :phrase para confirmar.",
+    "Show preview": "Ver vista previa",
+    "Hide preview": "Ocultar vista previa",
+    "A sketch of your page with the changes you have not saved yet.": "Un boceto de tu página con los cambios que todavía no guardaste.",
+    "Page header": "Encabezado de la página",
+    "You have unsaved changes.": "Tienes cambios sin guardar.",
+    "Discard changes": "Descartar cambios"
 }

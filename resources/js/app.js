@@ -2,8 +2,11 @@ import Alpine from 'alpinejs';
 import Sortable from 'sortablejs';
 import './nexo-ui.js'; // registers the shared chrome components on alpine:init
 import './nexo-beacon.js'; // cookieless pageview ping (no-op unless the beacon metas are present)
+import designEditor from './design-editor.js';
 
 window.Alpine = Alpine;
+
+Alpine.data('designEditor', designEditor);
 
 Alpine.start();
 
