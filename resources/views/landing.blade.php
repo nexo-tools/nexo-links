@@ -71,7 +71,7 @@
                      never in the middle of a word — at 320px break-all used to
                      print "nexolinks.alvarocdev.co / m/…" (H-nexolinks-15). --}}
                 <p class="break-words text-xl font-semibold tracking-tight text-ink sm:text-2xl" data-example-url>
-                    {!! collect(explode('.', preg_replace('#^https?://#', '', url('/'))))->map(fn ($part) => e($part))->implode('.<wbr>') !!}/<wbr><span class="text-primary">{{ config('nexo.example_username') }}</span>
+                    {!! collect(explode('.', preg_replace('#^https?://#', '', url('/'))))->map(fn ($part) => e($part))->implode('.<wbr>') !!}/<wbr><span class="text-link">{{ config('nexo.example_username') }}</span>
                 </p>
                 @if ($exampleUsername !== null)
                     <p class="mt-3">

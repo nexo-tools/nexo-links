@@ -4,7 +4,7 @@
             <h1 class="font-semibold text-xl text-ink leading-tight">
                 {{ __('Links') }}
             </h1>
-            <a href="{{ url('/'.$page->username) }}" target="_blank" class="text-sm text-primary hover:text-primary-hover underline">
+            <a href="{{ url('/'.$page->username) }}" target="_blank" class="text-sm text-link hover:text-link-hover underline">
                 {{ $page->isPublished() ? __('View my page') : __('Preview my page') }} ↗
             </a>
         </div>
@@ -148,7 +148,7 @@
 
             <!-- Add link -->
             <div class="bg-surface shadow-sm sm:rounded-lg p-6" x-data="{ open: {{ $errors->hasAny(['title', 'url']) && ! old('editing') ? 'true' : 'false' }} }">
-                <button type="button" x-show="! open" @click="open = true" x-bind:aria-expanded="open" class="w-full text-center text-sm font-medium text-primary hover:text-primary-hover">
+                <button type="button" x-show="! open" @click="open = true" x-bind:aria-expanded="open" class="w-full text-center text-sm font-medium text-link hover:text-link-hover">
                     + {{ __('Add link') }}
                 </button>
 
@@ -209,7 +209,10 @@
                 <ul id="links-list" data-reorder-url="{{ route('links.reorder') }}" class="space-y-3">
                     @foreach ($links as $link)
                         <li data-link-id="{{ $link->id }}" class="bg-surface shadow-sm sm:rounded-lg p-4" x-data="{ editing: {{ $errors->hasAny(['title', 'url']) && old('editing') == $link->id ? 'true' : 'false' }} }">
-                            <div class="flex items-center gap-3">
+                            {{-- On a phone the actions take their own line under the title: side by
+                                 side they left the title 2–12 characters wide («Mi s…», «http…»),
+                                 so links could not be told apart (usability pass, F3 2026-11-26). --}}
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                                 <button type="button" data-drag-handle class="cursor-grab text-muted hover:text-ink touch-none" aria-label="{{ __('Drag to reorder') }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                         <path d="M7 4a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm0 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-1 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9-13a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-1 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm1 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
@@ -235,7 +238,7 @@
                                     <p class="text-sm text-muted truncate">{{ $link->url }}</p>
                                 </div>
 
-                                <div class="flex items-center gap-2 shrink-0">
+                                <div class="flex w-full shrink-0 items-center gap-3 ps-8 sm:w-auto sm:gap-2 sm:ps-0" data-link-actions>
                                     <span class="text-sm text-muted tabular-nums">{{ trans_choice(':count click|:count clicks', $link->clicks_count) }}</span>
 
                                     <form method="POST" action="{{ route('links.update', $link) }}">

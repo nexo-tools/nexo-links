@@ -72,6 +72,6 @@ test('the example URL only breaks after a dot or the slash', function () {
     url()->forceRootUrl('https://nexolinks.example.com');
 
     $this->get('/')->assertOk()
-        ->assertSee('nexolinks.<wbr>example.<wbr>com/<wbr><span class="text-primary">', false)
+        ->assertSee('nexolinks.<wbr>example.<wbr>com/<wbr><span class="text-link">', false)
         ->assertDontSee('break-all text-xl', false);
 });

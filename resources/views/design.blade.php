@@ -4,7 +4,7 @@
             <h1 class="font-semibold text-xl text-ink leading-tight">
                 {{ __('Design') }}
             </h1>
-            <a href="{{ url('/'.$page->username) }}" target="_blank" class="text-sm text-primary hover:text-primary-hover underline">
+            <a href="{{ url('/'.$page->username) }}" target="_blank" class="text-sm text-link hover:text-link-hover underline">
                 {{ $page->isPublished() ? __('View my page') : __('Preview my page') }} ↗
             </a>
         </div>
