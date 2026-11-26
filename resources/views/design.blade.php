@@ -5,7 +5,7 @@
                 {{ __('Design') }}
             </h1>
             <a href="{{ url('/'.$page->username) }}" target="_blank" class="text-sm text-primary hover:text-primary-hover underline">
-                {{ __('View my page') }} ↗
+                {{ $page->isPublished() ? __('View my page') : __('Preview my page') }} ↗
             </a>
         </div>
     </x-slot>

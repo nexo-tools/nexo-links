@@ -7,6 +7,7 @@ use App\Http\Controllers\HelpController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\LinkController;
 use App\Http\Controllers\OwnerReportController;
+use App\Http\Controllers\PageSettingsController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\QrCodeController;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('landing', [
         'exampleUsername' => Page::query()
+            ->published()
             ->where('username', config('nexo.example_username'))
             ->value('username'),
     ]);
@@ -65,6 +67,11 @@ Route::get('/l/{link}', ClickRedirectController::class)->name('link.visit');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [LinkController::class, 'index'])->name('dashboard');
+    // Under /dashboard on purpose: no new top-level segment to reserve.
+    Route::patch('/dashboard/visibility', [PageSettingsController::class, 'visibility'])->name('page.visibility');
+    Route::patch('/dashboard/address', [PageSettingsController::class, 'address'])
+        ->middleware('throttle:10,1')
+        ->name('page.address');
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics');
     Route::get('/design', [DesignController::class, 'edit'])->name('design.edit');
     Route::get('/qr', QrCodeController::class)->name('qr.show');

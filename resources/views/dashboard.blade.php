@@ -5,13 +5,136 @@
                 {{ __('Links') }}
             </h1>
             <a href="{{ url('/'.$page->username) }}" target="_blank" class="text-sm text-primary hover:text-primary-hover underline">
-                {{ __('View my page') }} ↗
+                {{ $page->isPublished() ? __('View my page') : __('Preview my page') }} ↗
             </a>
         </div>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6">
+
+            @php
+                $flash = [
+                    'link-created' => __('Link created.'),
+                    'link-updated' => __('Link updated.'),
+                    'link-deleted' => __('Link deleted.'),
+                    'social-created' => __('Social icon added.'),
+                    'social-deleted' => __('Social icon removed.'),
+                    'page-published' => __('Your page is published.'),
+                    'page-unpublished' => __('Your page is hidden. Visitors get "Page not found" until you publish it again.'),
+                    'address-updated' => __('The address of your page changed.'),
+                    'address-updated-redirecting' => __('The address of your page changed. The previous one redirects here for :days days.', ['days' => \App\Models\Page::REDIRECT_DAYS]),
+                ][session('status')] ?? null;
+            @endphp
+
+            @if ($flash)
+                <p class="nexo-flash" role="status">{{ $flash }}</p>
+            @endif
+
+            @php
+                $publicUrl = route('page.show', $page->username);
+                $published = $page->isPublished();
+            @endphp
+
+            {{-- Your page: whether it is out there and at which address, the
+                 first thing on the dashboard (H-nexolinks-03). A new page starts
+                 unpublished; publishing, hiding and moving it all happen here. --}}
+            <section data-page-status="{{ $published ? 'published' : 'unpublished' }}"
+                     aria-labelledby="page-status-title"
+                     class="bg-surface shadow-sm sm:rounded-lg p-6"
+                     x-data="{ editingAddress: {{ $errors->address->isNotEmpty() ? 'true' : 'false' }}, copied: false }">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 id="page-status-title" class="font-medium text-ink">{{ __('Your page') }}</h2>
+                    @if ($published)
+                        <span class="rounded bg-success-subtle px-1.5 py-0.5 text-xs font-medium text-success-subtle-fg">{{ __('Published') }}</span>
+                    @else
+                        <span class="rounded bg-warning-subtle px-1.5 py-0.5 text-xs font-medium text-warning-subtle-fg">{{ __('Not published') }}</span>
+                    @endif
+                </div>
+
+                <p class="mt-1 text-sm text-muted">
+                    @if ($published)
+                        {{ __('It is online at this address: anyone with the link can see it.') }}
+                    @else
+                        {{ __('Only you can see it for now: visitors get "Page not found" until you publish it.') }}
+                    @endif
+                </p>
+
+                <p class="mt-3 break-all text-sm font-medium text-ink" data-page-url>{{ $publicUrl }}</p>
+
+                <div class="mt-4 flex flex-wrap items-center gap-3">
+                    @unless ($published)
+                        <form method="POST" action="{{ route('page.visibility') }}">
+                            @csrf
+                            @method('PATCH')
+                            <input type="hidden" name="published" value="1">
+                            <x-primary-button>{{ __('Publish my page') }}</x-primary-button>
+                        </form>
+                    @endunless
+
+                    <a href="{{ $publicUrl }}" target="_blank" class="nexo-btn nexo-btn--ghost">
+                        {{ $published ? __('View my page') : __('Preview my page') }} ↗
+                    </a>
+
+                    @if ($published)
+                        <button type="button" class="nexo-btn nexo-btn--ghost"
+                                @click="navigator.clipboard.writeText(@js($publicUrl)).then(() => { copied = true; setTimeout(() => copied = false, 2000) })">
+                            <span x-show="! copied">{{ __('Copy URL') }}</span>
+                            <span x-show="copied" x-cloak class="text-success-subtle-fg">{{ __('Copied!') }}</span>
+                        </button>
+                    @endif
+
+                    <button type="button" class="nexo-btn nexo-btn--ghost" @click="editingAddress = ! editingAddress"
+                            x-bind:aria-expanded="editingAddress" aria-controls="page-address-form">
+                        {{ __('Change address') }}
+                    </button>
+
+                    @if ($published)
+                        <form method="POST" action="{{ route('page.visibility') }}"
+                              @submit="confirm(@js(__('Hide your page? Visitors will get "Page not found" until you publish it again. Your links and numbers stay as they are.'))) || $event.preventDefault()">
+                            @csrf
+                            @method('PATCH')
+                            <input type="hidden" name="published" value="0">
+                            <button class="inline-flex min-h-11 items-center text-sm text-muted underline hover:text-ink">{{ __('Hide my page') }}</button>
+                        </form>
+                    @endif
+                </div>
+
+                <form id="page-address-form" method="POST" action="{{ route('page.address') }}"
+                      x-show="editingAddress" x-cloak class="mt-4 space-y-3 border-t border-line pt-4"
+                      @if ($published)
+                          @submit="confirm(@js(__('Change the address of your page? The current one only keeps redirecting for :days days.', ['days' => \App\Models\Page::REDIRECT_DAYS]))) || $event.preventDefault()"
+                      @endif
+                      >
+                    @csrf
+                    @method('PATCH')
+                    <div>
+                        <x-input-label for="username" :value="__('New address')" />
+                        <div class="mt-1 flex flex-wrap items-center gap-x-1 gap-y-2">
+                            <span class="text-sm text-muted">{{ preg_replace('#^https?://#', '', url('/')) }}/</span>
+                            <x-text-input id="username" name="username" type="text" class="block w-full min-w-0 flex-1 sm:max-w-xs"
+                                          :value="old('username', $page->username)" required minlength="3" maxlength="30"
+                                          autocomplete="off" autocapitalize="none" spellcheck="false"
+                                          aria-describedby="username-hint" />
+                        </div>
+                        <p id="username-hint" class="mt-1 text-xs text-muted">{{ __('3 to 30 characters: lowercase letters, numbers, hyphens and underscores.') }}</p>
+                        <x-input-error :messages="$errors->address->get('username')" class="mt-2" />
+                    </div>
+
+                    @if ($published)
+                        <p class="nexo-flash nexo-flash--warning" data-address-warning>
+                            {{ __('The current address stops working: for :days days it redirects to the new one, and after that it is gone. Update the links and QR codes you already shared.', ['days' => \App\Models\Page::REDIRECT_DAYS]) }}
+                        </p>
+                    @else
+                        <p class="text-sm text-muted">{{ __('Your page is not published yet, so nobody has this address: you can change it freely.') }}</p>
+                    @endif
+
+                    <div class="flex items-center gap-4">
+                        <x-primary-button>{{ __('Change address') }}</x-primary-button>
+                        <button type="button" @click="editingAddress = false" class="text-sm text-muted hover:text-ink">{{ __('Cancel') }}</button>
+                    </div>
+                </form>
+            </section>
 
             @if ($openReportsCount > 0)
                 <div class="nexo-flash nexo-flash--warning" role="status">
@@ -22,19 +145,6 @@
                 </div>
             @endif
 
-            @php
-                $flash = [
-                    'link-created' => __('Link created.'),
-                    'link-updated' => __('Link updated.'),
-                    'link-deleted' => __('Link deleted.'),
-                    'social-created' => __('Social icon added.'),
-                    'social-deleted' => __('Social icon removed.'),
-                ][session('status')] ?? null;
-            @endphp
-
-            @if ($flash)
-                <p class="nexo-flash" role="status">{{ $flash }}</p>
-            @endif
 
             <!-- Add link -->
             <div class="bg-surface shadow-sm sm:rounded-lg p-6" x-data="{ open: {{ $errors->hasAny(['title', 'url']) && ! old('editing') ? 'true' : 'false' }} }">
@@ -244,6 +354,9 @@
             <!-- Share -->
             <div class="bg-surface shadow-sm sm:rounded-lg p-6">
                 <h3 class="font-medium text-ink">{{ __('Share your page') }}</h3>
+                @unless ($published)
+                    <p class="mt-1 text-sm text-warning-subtle-fg" data-share-unpublished>{{ __('Publish your page first: until then, this address and the QR code lead to "Page not found".') }}</p>
+                @endunless
 
                 <div class="mt-4 flex flex-wrap items-center gap-6">
                     <img src="{{ route('qr.show') }}" alt="{{ __('QR code that opens your page') }}"

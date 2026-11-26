@@ -59,6 +59,7 @@ test('each locale gets its own cached copy', function () {
 
 test('the sitemap lists public pages with the right content type', function () {
     $page = Page::factory()->create();
+    Link::factory()->create(['page_id' => $page->id]);
 
     $this->get('/sitemap.xml')
         ->assertOk()

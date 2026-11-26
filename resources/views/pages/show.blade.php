@@ -19,6 +19,11 @@
     <title>{{ '@'.$page->username }} · {{ config('app.name') }}</title>
     <meta name="description" content="{{ $page->bio ?? '@'.$page->username.' links' }}">
     <link rel="canonical" href="{{ route('page.show', $page->username) }}">
+    @if ($noindex ?? false)
+        {{-- An owner's preview of an unpublished page, or a page that shows
+             nothing yet: neither belongs in a search engine. --}}
+        <meta name="robots" content="noindex">
+    @endif
 
     <meta property="og:type" content="profile">
     <meta property="og:title" content="{{ '@'.$page->username }} · {{ config('app.name') }}">
@@ -40,6 +45,16 @@
         'text-neutral-900' => $customBg !== null && ! $lightInk,
     ])
     style="{{ $customBg ?: '' }}">
+    @if ($preview ?? false)
+        {{-- Only the owner ever gets this render (PublicPageController): the
+             page is unpublished, so for everybody else this URL is a 404. Fixed
+             neutral colors on purpose — it has to read the same on any
+             background the owner picked. --}}
+        <div data-preview-notice role="status" class="bg-neutral-900 px-4 py-3 text-center text-sm text-white">
+            {{ __('Preview: your page is not published, only you can see it.') }}
+            <a href="{{ route('dashboard') }}" class="ms-1 font-semibold underline hover:no-underline">{{ __('Publish it from your dashboard') }}</a>
+        </div>
+    @endif
     <main class="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 pb-8 {{ $page->banner_path ? 'pt-5' : 'pt-14 sm:pt-20' }}">
         <header class="text-center">
             @if ($page->banner_path)

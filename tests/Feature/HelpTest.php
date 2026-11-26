@@ -29,3 +29,18 @@ test('the dashboard menu links to the help page', function () {
 
     $this->actingAs($page->user)->get('/dashboard')->assertOk()->assertSee(route('help'));
 });
+
+// H-nexolinks-03: the help said "your page is live immediately" and "choose a
+// username", neither of which is true any more.
+test('the help explains publishing, hiding and changing the address', function () {
+    $this->get('/help')->assertOk()
+        ->assertSee('It starts unpublished')
+        ->assertSee('Can I change the address of my page, or hide it?')
+        // The redirect window quoted in the help is the one the code applies.
+        ->assertSee('for '.Page::REDIRECT_DAYS.' days');
+
+    foreach (['es', 'pt'] as $locale) {
+        $faqs = collect(trans('help.faqs', [], $locale))->flatten()->implode(' ');
+        expect($faqs)->toContain((string) Page::REDIRECT_DAYS);
+    }
+});

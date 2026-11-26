@@ -6,7 +6,11 @@ return [
     'faqs' => [
         [
             'q' => 'How do I create my page?',
-            'a' => 'Click "Create your page", choose a username — it becomes your public URL at /your-username — and verify your email with the link we send you. Your page is live immediately.',
+            'a' => 'Create your account — with Nexo ID or with your email — and you get a page with an address like /your-name. It starts unpublished: only you can see it while you set it up. When it is ready, press "Publish my page" at the top of the dashboard.',
+        ],
+        [
+            'q' => 'Can I change the address of my page, or hide it?',
+            'a' => 'Yes, from "Your page" at the top of the dashboard. "Change address" moves it: if it was already published, the old address redirects to the new one for 90 days and then stops working, so update the links and QR codes you shared. "Hide my page" takes it offline — visitors see "Page not found" — without deleting anything, and you can publish it again whenever you want.',
         ],
         [
             'q' => 'How do I add and reorder my links?',

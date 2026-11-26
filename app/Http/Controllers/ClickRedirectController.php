@@ -13,6 +13,15 @@ class ClickRedirectController extends Controller
     {
         abort_unless($link->isPublished(), 404);
 
+        // An unpublished page's links do not exist for visitors either. Its
+        // owner, clicking around the preview, still gets through — uncounted,
+        // so testing a page before publishing it does not pad its numbers.
+        if (! $link->page->isPublished()) {
+            abort_unless($request->user()?->is($link->page->user), 404);
+
+            return redirect()->away($link->url)->header('X-Robots-Tag', 'noindex');
+        }
+
         $link->clicks()->create([
             'visitor_hash' => VisitorHash::make($request),
             'referrer_host' => $this->referrerHost($request),

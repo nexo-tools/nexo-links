@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
@@ -16,7 +17,22 @@ class SitemapController extends Controller
                 ['loc' => route('legal.privacy'), 'lastmod' => null],
                 ['loc' => route('legal.terms'), 'lastmod' => null],
             ])->concat(
+                // Only what a visitor can actually see: published, and showing at
+                // least one link or social icon (an empty page is noindex too).
+                // Mirrors Link::isPublished() || Link::isUpcoming().
                 Page::query()
+                    ->published()
+                    ->where(fn (Builder $query) => $query
+                        ->whereHas('links', fn (Builder $links) => $links
+                            ->where('is_visible', true)
+                            ->where(fn (Builder $window) => $window
+                                ->where(fn (Builder $live) => $live
+                                    ->where(fn (Builder $q) => $q->whereNull('starts_at')->orWhere('starts_at', '<=', now()))
+                                    ->where(fn (Builder $q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now())))
+                                ->orWhere(fn (Builder $upcoming) => $upcoming
+                                    ->where('show_countdown', true)
+                                    ->where('starts_at', '>', now()))))
+                        ->orWhereHas('socialLinks'))
                     ->latest('updated_at')
                     ->limit(5000)
                     ->get()

@@ -17,6 +17,9 @@ class ReportController extends Controller
 {
     public function create(Page $page): View
     {
+        // Nothing to report on a page nobody can see.
+        abort_unless($page->isPublished(), 404);
+
         return view('report', [
             'page' => $page,
             'links' => $page->links->filter(fn (Link $link): bool => $link->isPublished())->values(),
@@ -26,6 +29,8 @@ class ReportController extends Controller
 
     public function store(Request $request, Page $page): RedirectResponse
     {
+        abort_unless($page->isPublished(), 404);
+
         $validated = $request->validate([
             'reason' => ['required', Rule::in(array_keys(config('nexo.report_reasons')))],
             'link_id' => ['nullable', Rule::exists('links', 'id')->where('page_id', $page->id)],

@@ -6,7 +6,11 @@ return [
     'faqs' => [
         [
             'q' => 'Como crio a minha página?',
-            'a' => 'Clique em "Crie sua página", escolha um nome de usuário — ele vira sua URL pública em /seu-usuario — e confirme seu e-mail com o link que enviamos. Sua página fica no ar na hora.',
+            'a' => 'Crie sua conta — com o Nexo ID ou com seu e-mail — e você ganha uma página com um endereço como /seu-nome. Ela começa não publicada: só você a vê enquanto a monta. Quando estiver pronta, toque em "Publicar minha página" no topo do painel.',
+        ],
+        [
+            'q' => 'Posso mudar o endereço da minha página ou ocultá-la?',
+            'a' => 'Sim, em "Sua página", no topo do painel. "Alterar endereço" a muda de lugar: se ela já estava publicada, o endereço antigo redireciona para o novo por 90 dias e depois deixa de funcionar, então atualize os links e os códigos QR que você compartilhou. "Ocultar minha página" a tira do ar — os visitantes veem "Página não encontrada" — sem apagar nada, e você pode publicá-la de novo quando quiser.',
         ],
         [
             'q' => 'Como adiciono e reordeno meus links?',

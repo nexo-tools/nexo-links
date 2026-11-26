@@ -319,6 +319,56 @@ const nexo = {
             'Inicio y fin opcionales, countdown calculado al momento',
         'Languages and themes': 'Idiomas y temas',
         'es · en · pt — light and dark': 'es · en · pt — claro y oscuro',
+
+        // Your page: published or not, and its address (H-nexolinks-03, 2026-11-26).
+        '3 to 30 characters: lowercase letters, numbers, hyphens and underscores.':
+            'De 3 a 30 caracteres: minúsculas, números, guiones y guiones bajos.',
+        'Change address':
+            'Cambiar dirección',
+        'Change the address of your page? The current one only keeps redirecting for :days days.':
+            '¿Cambiar la dirección de tu página? La actual solo seguirá redirigiendo durante :days días.',
+        'Hide my page':
+            'Ocultar mi página',
+        'Hide your page? Visitors will get "Page not found" until you publish it again. Your links and numbers stay as they are.':
+            '¿Ocultar tu página? Las visitas verán "Página no encontrada" hasta que la vuelvas a publicar. Tus links y tus números quedan como están.',
+        'It is online at this address: anyone with the link can see it.':
+            'Está en línea en esta dirección: cualquiera con el link puede verla.',
+        'New address':
+            'Nueva dirección',
+        'Not published':
+            'Sin publicar',
+        'Only you can see it for now: visitors get "Page not found" until you publish it.':
+            'Por ahora solo tú la ves: las visitas ven "Página no encontrada" hasta que la publiques.',
+        'Preview my page':
+            'Vista previa de mi página',
+        'Preview: your page is not published, only you can see it.':
+            'Vista previa: tu página no está publicada y solo tú la ves.',
+        'Publish it from your dashboard':
+            'Publícala desde tu panel',
+        'Publish my page':
+            'Publicar mi página',
+        'Publish your page first: until then, this address and the QR code lead to "Page not found".':
+            'Primero publica tu página: hasta entonces, esta dirección y el código QR llevan a "Página no encontrada".',
+        'Published':
+            'Publicada',
+        'The :attribute has already been taken.':
+            'El :attribute ya está en uso.',
+        'The address of your page changed.':
+            'Cambió la dirección de tu página.',
+        'The address of your page changed. The previous one redirects here for :days days.':
+            'Cambió la dirección de tu página. La anterior redirige a la nueva durante :days días.',
+        'The current address stops working: for :days days it redirects to the new one, and after that it is gone. Update the links and QR codes you already shared.':
+            'La dirección actual deja de funcionar: durante :days días redirige a la nueva y después deja de existir. Actualiza los links y los códigos QR que ya compartiste.',
+        'Your page':
+            'Tu página',
+        'Your page is hidden. Visitors get "Page not found" until you publish it again.':
+            'Tu página está oculta. Las visitas ven "Página no encontrada" hasta que la vuelvas a publicar.',
+        'Your page is not published yet, so nobody has this address: you can change it freely.':
+            'Tu página todavía no está publicada, así que nadie tiene esta dirección: puedes cambiarla sin problema.',
+        'Your page is published.':
+            'Tu página está publicada.',
+        'public username':
+            'nombre de usuario',
     },
     pt: {
         'If it was not you, write to us now: whoever changed it can already receive everything we send about this account.':
@@ -612,6 +662,56 @@ const nexo = {
             'Início e fim opcionais, contagem regressiva calculada na hora',
         'Languages and themes': 'Idiomas e temas',
         'es · en · pt — light and dark': 'es · en · pt — claro e escuro',
+
+        // Your page: published or not, and its address (H-nexolinks-03, 2026-11-26).
+        '3 to 30 characters: lowercase letters, numbers, hyphens and underscores.':
+            'De 3 a 30 caracteres: letras minúsculas, números, hífens e sublinhados.',
+        'Change address':
+            'Alterar endereço',
+        'Change the address of your page? The current one only keeps redirecting for :days days.':
+            'Alterar o endereço da sua página? O atual só continuará redirecionando por :days dias.',
+        'Hide my page':
+            'Ocultar minha página',
+        'Hide your page? Visitors will get "Page not found" until you publish it again. Your links and numbers stay as they are.':
+            'Ocultar sua página? Os visitantes verão "Página não encontrada" até você publicá-la de novo. Seus links e seus números ficam como estão.',
+        'It is online at this address: anyone with the link can see it.':
+            'Está no ar neste endereço: qualquer pessoa com o link pode vê-la.',
+        'New address':
+            'Novo endereço',
+        'Not published':
+            'Não publicada',
+        'Only you can see it for now: visitors get "Page not found" until you publish it.':
+            'Por enquanto só você a vê: os visitantes veem "Página não encontrada" até você publicá-la.',
+        'Preview my page':
+            'Pré-visualizar minha página',
+        'Preview: your page is not published, only you can see it.':
+            'Pré-visualização: sua página não está publicada e só você a vê.',
+        'Publish it from your dashboard':
+            'Publique-a pelo seu painel',
+        'Publish my page':
+            'Publicar minha página',
+        'Publish your page first: until then, this address and the QR code lead to "Page not found".':
+            'Publique sua página primeiro: até lá, este endereço e o código QR levam a "Página não encontrada".',
+        'Published':
+            'Publicada',
+        'The :attribute has already been taken.':
+            'O :attribute já está em uso.',
+        'The address of your page changed.':
+            'O endereço da sua página mudou.',
+        'The address of your page changed. The previous one redirects here for :days days.':
+            'O endereço da sua página mudou. O anterior redireciona para o novo por :days dias.',
+        'The current address stops working: for :days days it redirects to the new one, and after that it is gone. Update the links and QR codes you already shared.':
+            'O endereço atual deixa de funcionar: por :days dias ele redireciona para o novo e depois deixa de existir. Atualize os links e os códigos QR que você já compartilhou.',
+        'Your page':
+            'Sua página',
+        'Your page is hidden. Visitors get "Page not found" until you publish it again.':
+            'Sua página está oculta. Os visitantes veem "Página não encontrada" até você publicá-la de novo.',
+        'Your page is not published yet, so nobody has this address: you can change it freely.':
+            'Sua página ainda não está publicada, então ninguém tem este endereço: você pode alterá-lo à vontade.',
+        'Your page is published.':
+            'Sua página está publicada.',
+        'public username':
+            'nome de usuário',
     },
 };
 

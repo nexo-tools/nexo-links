@@ -29,6 +29,19 @@ class PageFactory extends Factory
             'bio' => fake()->sentence(8),
             'avatar_path' => null,
             'theme' => 'default',
+            // A factory page stands for one that is already out there; the real
+            // creation paths (registration, Nexo ID) leave it unpublished.
+            'published_at' => now(),
         ];
+    }
+
+    /**
+     * A page that was never published (or was hidden by its owner).
+     */
+    public function unpublished(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'published_at' => null,
+        ]);
     }
 }

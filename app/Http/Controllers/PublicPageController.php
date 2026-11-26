@@ -4,31 +4,89 @@ namespace App\Http\Controllers;
 
 use App\Models\Link;
 use App\Models\Page;
+use App\Models\PageRedirect;
 use DateTimeInterface;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 class PublicPageController extends Controller
 {
-    public function show(string $username): Response
+    public function show(Request $request, string $username): Response|RedirectResponse
     {
         $page = Page::query()
             ->where('username', $username)
             ->with(['links', 'socialLinks'])
-            ->firstOrFail();
+            ->first();
+
+        if ($page === null) {
+            return $this->redirectFromOldHandle($username);
+        }
+
+        if (! $page->isPublished()) {
+            // An unpublished page does not exist for anybody but its owner, who
+            // gets a live preview: never cached (the shared cache serves visitors)
+            // and never indexed.
+            abort_unless($request->user()?->is($page->user), 404);
+
+            return response($this->render($page, preview: true))
+                ->header('X-Robots-Tag', 'noindex')
+                ->header('Cache-Control', 'no-store, private');
+        }
 
         $html = cache()->remember(
             "page:{$page->id}:".app()->getLocale(),
             $this->cacheExpiry($page),
-            fn (): string => view('pages.show', [
-                'page' => $page,
-                'links' => $page->links
-                    ->filter(fn (Link $link): bool => $link->isPublished() || $link->isUpcoming())
-                    ->values(),
-            ])->render(),
+            fn (): string => $this->render($page),
         );
 
         return response($html);
+    }
+
+    private function render(Page $page, bool $preview = false): string
+    {
+        $links = $this->shownLinks($page);
+
+        return view('pages.show', [
+            'page' => $page,
+            'links' => $links,
+            'preview' => $preview,
+            // A page that shows nothing is not something to put in a search
+            // engine (the sitemap leaves it out for the same reason).
+            'noindex' => $preview || ($links->isEmpty() && $page->socialLinks->isEmpty()),
+        ])->render();
+    }
+
+    /**
+     * @return Collection<int, Link>
+     */
+    private function shownLinks(Page $page): Collection
+    {
+        return $page->links
+            ->filter(fn (Link $link): bool => $link->isPublished() || $link->isUpcoming())
+            ->values();
+    }
+
+    /**
+     * A handle the page left behind keeps working for a while: 302, not 301 —
+     * the redirect expires and the handle can then belong to somebody else, so
+     * no browser may remember it forever.
+     */
+    private function redirectFromOldHandle(string $username): RedirectResponse
+    {
+        $redirect = PageRedirect::query()
+            ->active()
+            ->where('username', $username)
+            ->with('page')
+            ->first();
+
+        abort_unless($redirect !== null && $redirect->page->isPublished(), 404);
+
+        return redirect()
+            ->route('page.show', $redirect->page->username, 302)
+            ->header('X-Robots-Tag', 'noindex');
     }
 
     /**

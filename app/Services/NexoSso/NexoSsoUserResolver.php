@@ -132,7 +132,7 @@ class NexoSsoUserResolver
         while (
             strlen($candidate) < 3
             || in_array($candidate, $reserved, true)
-            || Page::query()->where('username', $candidate)->exists()
+            || Page::handleIsTaken($candidate) // a live page, or a handle still redirecting
         ) {
             $candidate = $base.'-'.Str::lower(Str::random(5));
         }
