@@ -318,7 +318,7 @@
                     @csrf
                     <select name="platform" x-model="platform" aria-label="{{ __('Platform') }}" class="rounded-md border-control bg-surface text-ink text-sm shadow-sm focus:border-primary focus:ring-ring">
                         @foreach ($socialPlatforms as $key => $platform)
-                            <option value="{{ $key }}" @selected(old('platform') === $key)>{{ $platform['label'] }}</option>
+                            <option value="{{ $key }}" @selected(old('platform') === $key)>{{ \App\Models\SocialLink::platformLabel($key) }}</option>
                         @endforeach
                     </select>
 

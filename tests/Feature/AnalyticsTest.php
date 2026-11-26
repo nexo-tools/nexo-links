@@ -3,6 +3,7 @@
 use App\Models\Click;
 use App\Models\Link;
 use App\Models\Page;
+use App\Models\Report;
 
 test('visiting a link redirects and records an anonymous click', function () {
     $link = Link::factory()->create(['url' => 'https://example.com/target']);
@@ -107,4 +108,22 @@ test('analytics lists top referrers', function () {
 
     $this->actingAs($page->user)->get('/analytics')
         ->assertOk()->assertSee('instagram.com');
+});
+
+// H-nexolinks-13: reports used to be reachable only from the dashboard warning,
+// and only while one was open.
+test('the analytics page leads to the reports, open or not', function () {
+    $page = Page::factory()->create();
+
+    $this->actingAs($page->user)->get('/analytics')
+        ->assertOk()
+        ->assertSee('data-reports-entry', false)
+        ->assertSee(route('reports.index'))
+        ->assertSee('Nobody has reported your page.');
+
+    Report::factory()->create(['page_id' => $page->id, 'status' => 'resolved']);
+    $this->get('/analytics')->assertSee('No open reports. The resolved ones stay on the list.');
+
+    Report::factory()->create(['page_id' => $page->id, 'status' => 'open']);
+    $this->get('/analytics')->assertSee('You have 1 open report.');
 });

@@ -112,6 +112,23 @@
                     </ul>
                 @endif
             </div>
+
+            {{-- Reports used to be reachable only from the dashboard warning,
+                 and only while one was open: the resolved ones had no way back
+                 (H-nexolinks-13). They belong next to the numbers about the page. --}}
+            <div class="bg-surface shadow-sm sm:rounded-lg p-6" data-reports-entry>
+                <h3 class="font-medium text-ink">{{ __('Reports') }}</h3>
+                <p class="mt-1 text-sm text-muted">
+                    @if ($openReportsCount > 0)
+                        {{ trans_choice('You have :count open report.|You have :count open reports.', $openReportsCount, ['count' => $openReportsCount]) }}
+                    @elseif ($reportsCount > 0)
+                        {{ __('No open reports. The resolved ones stay on the list.') }}
+                    @else
+                        {{ __('Nobody has reported your page. If somebody does, we email you and it shows up here.') }}
+                    @endif
+                </p>
+                <a href="{{ route('reports.index') }}" class="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-link hover:text-link-hover hover:underline">{{ __('Review reports') }}</a>
+            </div>
         </div>
     </div>
 </x-app-layout>

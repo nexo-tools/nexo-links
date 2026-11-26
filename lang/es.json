@@ -810,7 +810,7 @@
     "Accent palette": "Paleta de acento",
     "Access denied": "Acceso denegado",
     "Add link": "Agregar link",
-    "An open-source link-in-bio page you host yourself — with visitor analytics that don't spy on anyone.": "Una página link-in-bio de código abierto que alojas tú mismo — con estadísticas de visitas que no espían a nadie.",
+    "An open-source link-in-bio page, with visitor analytics that don't spy on anyone.": "Una página link-in-bio de código abierto, con estadísticas de visitas que no espían a nadie.",
     "Analytics": "Estadísticas",
     "Are you sure you want to delete your account?": "¿Seguro que quieres borrar tu cuenta?",
     "Avatar": "Avatar",
@@ -1020,5 +1020,9 @@
     "A sketch of your page with the changes you have not saved yet.": "Un boceto de tu página con los cambios que todavía no guardaste.",
     "Page header": "Encabezado de la página",
     "You have unsaved changes.": "Tienes cambios sin guardar.",
-    "Discard changes": "Descartar cambios"
+    "Discard changes": "Descartar cambios",
+    "No open reports. The resolved ones stay on the list.": "No hay reportes abiertos. Los resueltos siguen en la lista.",
+    "Nobody has reported your page. If somebody does, we email you and it shows up here.": "Nadie reportó tu página. Si alguien lo hace, te avisamos por correo y aparece aquí.",
+    "Phone": "Teléfono",
+    "Website": "Sitio web"
 }

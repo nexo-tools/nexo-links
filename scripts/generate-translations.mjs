@@ -87,8 +87,11 @@ const nexo = {
         'Access denied': 'Acceso denegado',
         'Add': 'Agregar',
         'Add link': 'Agregar link',
-        "An open-source link-in-bio page you host yourself — with visitor analytics that don't spy on anyone.":
-            'Una página link-in-bio de código abierto que alojas tú mismo — con estadísticas de visitas que no espían a nadie.',
+        // One sentence for every instance (H-nexolinks-11): "you host yourself"
+        // told people signing up on an already hosted one that they had to
+        // install something. Self-hosting is the "Open source on GitHub" link.
+        "An open-source link-in-bio page, with visitor analytics that don't spy on anyone.":
+            'Una página link-in-bio de código abierto, con estadísticas de visitas que no espían a nadie.',
         'Analytics': 'Estadísticas',
         'Are you sure you want to delete your account?': '¿Seguro que quieres borrar tu cuenta?',
         'Avatar': 'Avatar',
@@ -419,6 +422,18 @@ const nexo = {
             'Tienes cambios sin guardar.',
         'Discard changes':
             'Descartar cambios',
+
+        // Reports reachable from the analytics page (H-nexolinks-13).
+        'No open reports. The resolved ones stay on the list.':
+            'No hay reportes abiertos. Los resueltos siguen en la lista.',
+        'Nobody has reported your page. If somebody does, we email you and it shows up here.':
+            'Nadie reportó tu página. Si alguien lo hace, te avisamos por correo y aparece aquí.',
+
+        // Generic social platforms are words, not brands (H-nexolinks-14).
+        'Phone':
+            'Teléfono',
+        'Website':
+            'Sitio web',
     },
     pt: {
         'If it was not you, write to us now: whoever changed it can already receive everything we send about this account.':
@@ -487,8 +502,8 @@ const nexo = {
         'Access denied': 'Acesso negado',
         'Add': 'Adicionar',
         'Add link': 'Adicionar link',
-        "An open-source link-in-bio page you host yourself — with visitor analytics that don't spy on anyone.":
-            'Uma página link-in-bio de código aberto que você mesmo hospeda — com estatísticas de visitantes que não espionam ninguém.',
+        "An open-source link-in-bio page, with visitor analytics that don't spy on anyone.":
+            'Uma página link-in-bio de código aberto, com estatísticas de visitantes que não espionam ninguém.',
         'Analytics': 'Estatísticas',
         'Are you sure you want to delete your account?': 'Tem certeza de que quer excluir a sua conta?',
         'Avatar': 'Avatar',
@@ -812,6 +827,18 @@ const nexo = {
             'Você tem alterações não salvas.',
         'Discard changes':
             'Descartar alterações',
+
+        // Reports reachable from the analytics page (H-nexolinks-13).
+        'No open reports. The resolved ones stay on the list.':
+            'Não há denúncias abertas. As resolvidas continuam na lista.',
+        'Nobody has reported your page. If somebody does, we email you and it shows up here.':
+            'Ninguém denunciou sua página. Se alguém fizer isso, avisamos por e-mail e ela aparece aqui.',
+
+        // Generic social platforms are words, not brands (H-nexolinks-14).
+        'Phone':
+            'Telefone',
+        'Website':
+            'Site',
     },
 };
 

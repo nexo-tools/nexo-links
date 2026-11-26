@@ -54,3 +54,24 @@ test('public pages link back home with a create-yours CTA', function () {
         ->assertSee('Create yours')
         ->assertSee(route('home'));
 });
+
+// H-nexolinks-11: "a page you host yourself" told people signing up on a hosted
+// instance that they had to install something.
+test('the landing pitch fits a hosted instance as well as a self-hosted one', function () {
+    $this->get('/?lang=es')->assertOk()
+        ->assertSee('Una página link-in-bio de código abierto, con estadísticas de visitas que no espían a nadie.')
+        ->assertDontSee('alojas tú mismo');
+    $this->get('/?lang=en')->assertOk()->assertDontSee('host yourself');
+    // Self-hosting is still one click away.
+    $this->get('/')->assertSee(config('nexo.repository_url'));
+});
+
+// H-nexolinks-15: at 320px break-all split the example URL mid-word.
+test('the example URL only breaks after a dot or the slash', function () {
+    config(['app.url' => 'https://nexolinks.example.com']);
+    url()->forceRootUrl('https://nexolinks.example.com');
+
+    $this->get('/')->assertOk()
+        ->assertSee('nexolinks.<wbr>example.<wbr>com/<wbr><span class="text-primary">', false)
+        ->assertDontSee('break-all text-xl', false);
+});

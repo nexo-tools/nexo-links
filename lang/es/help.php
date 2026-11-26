@@ -14,7 +14,7 @@ return [
         ],
         [
             'q' => '¿Cómo agrego y reordeno mis links?',
-            'a' => 'En el panel, tocá "+ Agregar link" y ponele un título y una URL. Arrastrá el tirador a la izquierda de cada tarjeta para reordenar, y usá Ocultar para conservar un link sin mostrarlo o Editar para cambiarlo cuando quieras.',
+            'a' => 'En el panel, toca "+ Agregar link" y ponle un título y una URL. Arrastra el tirador a la izquierda de cada tarjeta para reordenar, y usa Ocultar para conservar un link sin mostrarlo o Editar para cambiarlo cuando quieras.',
         ],
         [
             'q' => '¿Puedo programar links, destacarlos o poner una cuenta regresiva?',
@@ -22,7 +22,7 @@ return [
         ],
         [
             'q' => '¿Un link puede enviar un correo, llamarme o abrir WhatsApp?',
-            'a' => 'Los links aceptan https://, mailto: y tel:, así que un botón puede escribirte un correo o llamarte. Usá "Armar un link de WhatsApp" para generar un enlace wa.me con un mensaje ya escrito.',
+            'a' => 'Los links aceptan https://, mailto: y tel:, así que un botón puede escribirte un correo o llamarte. Usa "Armar un link de WhatsApp" para generar un enlace wa.me con un mensaje ya escrito.',
         ],
         [
             'q' => '¿Cómo funcionan los iconos sociales?',

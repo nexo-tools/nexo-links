@@ -30,6 +30,14 @@ test('the dashboard menu links to the help page', function () {
     $this->actingAs($page->user)->get('/dashboard')->assertOk()->assertSee(route('help'));
 });
 
+// H-nexolinks-14: the help mixed voseo ("tocá", "ponele", "arrastrá", "usá")
+// with the tuteo of the rest of the panel (STANDARD.md: tuteo neutro).
+test('the Spanish help speaks in tuteo, like the panel', function () {
+    $faqs = collect(trans('help.faqs', [], 'es'))->flatten()->implode(' ');
+
+    expect($faqs)->not->toMatch('/\b(tocá|ponele|arrastrá|usá|elegí|podés|tenés|querés|escribinos|agregá|cambiá)\b/iu');
+});
+
 // H-nexolinks-03: the help said "your page is live immediately" and "choose a
 // username", neither of which is true any more.
 test('the help explains publishing, hiding and changing the address', function () {

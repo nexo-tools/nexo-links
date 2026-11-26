@@ -121,3 +121,22 @@ test('a linkedin social link can be added and renders its icon', function () {
         ->assertSee('https://linkedin.com/in/alvaro-dev')
         ->assertSee('aria-label="LinkedIn"', false);
 });
+
+// H-nexolinks-14: the Spanish selector offered "Email", "Phone" and "Website".
+test('generic platforms are translated, brands keep their name', function () {
+    $page = Page::factory()->create();
+    SocialLink::factory()->create(['page_id' => $page->id, 'platform' => 'website', 'value' => 'https://example.com']);
+
+    $this->actingAs($page->user)->get('/dashboard?lang=es')
+        ->assertOk()
+        ->assertSee('>Sitio web</option>', false)
+        ->assertSee('>Teléfono</option>', false)
+        ->assertSee('>Correo electrónico</option>', false)
+        ->assertSee('>Instagram</option>', false)
+        ->assertDontSee('>Website</option>', false)
+        ->assertDontSee('>Phone</option>', false);
+
+    // The public page labels the icon in the visitor's language too.
+    auth()->logout();
+    $this->get('/'.$page->username.'?lang=pt')->assertOk()->assertSee('aria-label="Site"', false);
+});

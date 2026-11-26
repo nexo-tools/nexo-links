@@ -64,6 +64,8 @@ class AnalyticsController extends Controller
             'links' => $page->links,
             'perLink' => $perLink,
             'referrers' => $referrers,
+            'reportsCount' => $page->reports()->count(),
+            'openReportsCount' => $page->reports()->where('status', 'open')->count(),
         ]);
     }
 

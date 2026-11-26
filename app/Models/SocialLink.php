@@ -53,7 +53,23 @@ class SocialLink extends Model
 
     public function label(): string
     {
-        return config('nexo.social_platforms.'.$this->platform.'.label', $this->platform);
+        return self::platformLabel($this->platform);
+    }
+
+    /**
+     * The name shown for a platform. Brands keep their own name in every
+     * language; the three generic ones are words, so they are translated — the
+     * Spanish selector used to offer "Email", "Phone" and "Website"
+     * (H-nexolinks-14).
+     */
+    public static function platformLabel(string $platform): string
+    {
+        return match ($platform) {
+            'email' => __('Email'),
+            'phone' => __('Phone'),
+            'website' => __('Website'),
+            default => (string) config('nexo.social_platforms.'.$platform.'.label', $platform),
+        };
     }
 
     /**

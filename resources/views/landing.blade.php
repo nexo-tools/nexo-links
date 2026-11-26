@@ -34,12 +34,12 @@
 @endphp
 
 <x-landing-layout :title="__('Share all your links in one place.')"
-                  :description="__('An open-source link-in-bio page you host yourself — with visitor analytics that don\'t spy on anyone.')">
+                  :description="__('An open-source link-in-bio page, with visitor analytics that don\'t spy on anyone.')">
 
     <section data-landing-section="hero">
         <div class="mx-auto max-w-4xl px-6">
             <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{{ __('Share all your links in one place.') }}</h1>
-            <p class="mt-5 max-w-xl text-lg text-muted">{{ __('An open-source link-in-bio page you host yourself — with visitor analytics that don\'t spy on anyone.') }}</p>
+            <p class="mt-5 max-w-xl text-lg text-muted">{{ __('An open-source link-in-bio page, with visitor analytics that don\'t spy on anyone.') }}</p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <a class="nexo-btn nexo-btn--primary" href="{{ route('register') }}">{{ __('Create your page') }}</a>
                 <a class="nexo-btn nexo-btn--ghost" href="{{ route('login') }}">{{ __('Sign in') }}</a>
@@ -56,8 +56,11 @@
                  one. The link only renders when the example page exists — its
                  tests cover both branches. --}}
             <div class="mt-6 rounded-2xl border border-line bg-surface p-5 sm:p-6">
-                <p class="break-all text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-                    {{ preg_replace('#^https?://#', '', url('/')) }}/<span class="text-primary">{{ config('nexo.example_username') }}</span>
+                {{-- Breaks only where a URL can: after a dot or the slash (<wbr>),
+                     never in the middle of a word — at 320px break-all used to
+                     print "nexolinks.alvarocdev.co / m/…" (H-nexolinks-15). --}}
+                <p class="break-words text-xl font-semibold tracking-tight text-ink sm:text-2xl" data-example-url>
+                    {!! collect(explode('.', preg_replace('#^https?://#', '', url('/'))))->map(fn ($part) => e($part))->implode('.<wbr>') !!}/<wbr><span class="text-primary">{{ config('nexo.example_username') }}</span>
                 </p>
                 @if ($exampleUsername !== null)
                     <p class="mt-3">
