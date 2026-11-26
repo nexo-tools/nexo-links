@@ -1,6 +1,6 @@
 {{-- The owner's panel (dashboard, analytics, design, reports, profile).
      Chrome v2: the canonical header — the same on every layout — with the
-     account menu (Tus enlaces · Perfil · Tu cuenta Nexo ID · Centro de ayuda ·
+     account menu (Tus links · Perfil · Tu cuenta Nexo ID · Centro de ayuda ·
      Cerrar sesión) and, on a phone, ONE button that opens the sheet with
      everything, the Links · Estadísticas · Diseño nav included. Before v2 this
      layout had its own account dropdown with the name as a text button, which

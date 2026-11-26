@@ -120,7 +120,7 @@ return [
     | Shared chrome (nexo-ui v2)
     |--------------------------------------------------------------------------
     |
-    | The panel the wordmark and «Tus enlaces» open with a session, and this
+    | The panel the wordmark and «Tus links» open with a session, and this
     | app's own account page (/profile), listed in the account menu and the
     | phone sheet as «Perfil» (lang nexo.app.account). App\Support\NexoChrome
     | reads both.

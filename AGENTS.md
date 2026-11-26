@@ -139,7 +139,7 @@ cd ~/dev-environment && docker compose up -d mysql mailpit  # shared services fi
   walks both join paths on the real routes and pins that the public page is byte-identical after
   joining.
   (b) **Chrome v2.1**: one header for every layout (`partials/header` → `<x-nexo-header>` with the
-  Links · Estadísticas · Diseño nav when signed in), account menu «Tus enlaces · Perfil · Tu cuenta
+  Links · Estadísticas · Diseño nav when signed in), account menu «Tus links · Perfil · Tu cuenta
   Nexo ID · Centro de ayuda · Cerrar sesión», one phone button and sheet (the old tab row and the
   name button that overflowed to 511px are gone, H-nexolinks-02), titles «<Página> — Nexo Links»,
   login through `<x-nexo-sign-in-options>`, landing CTAs from `NexoChrome`,

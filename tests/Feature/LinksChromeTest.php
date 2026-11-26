@@ -19,7 +19,7 @@ function linksChromeOwner(): User
     return Page::factory()->create(['username' => 'laherreria'])->user;
 }
 
-test('the account menu and the phone sheet carry «Perfil» right after «Tus enlaces»', function (bool $sso): void {
+test('the account menu and the phone sheet carry «Perfil» right after «Tus links»', function (bool $sso): void {
     config(['nexo-sso.enabled' => $sso, 'nexo-sso.issuer' => 'https://id.example.test']);
     app()->setLocale('es');
     $this->actingAs(linksChromeOwner());
@@ -33,7 +33,7 @@ test('the account menu and the phone sheet carry «Perfil» right after «Tus en
             ->and($accountAt)->not->toBeFalse()
             ->and($accountAt)->toBeGreaterThan($panelAt);
         expect(preg_match('/<a href="'.preg_quote(route('profile.edit'), '/').'"[^>]*'.$account.'[^>]*>\s*Perfil\s*</s', $html))->toBe(1, "{$component}: «Perfil» does not open /profile.");
-        expect(str_contains($html, '>Tus enlaces<'))->toBeTrue("{$component}: the panel is not «Tus enlaces».");
+        expect(str_contains($html, '>Tus links<'))->toBeTrue("{$component}: the panel is not «Tus links».");
     }
 
     // «Tu cuenta Nexo ID» only with SSO on (standalone there is no Nexo ID).

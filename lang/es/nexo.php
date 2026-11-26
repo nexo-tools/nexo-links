@@ -49,14 +49,14 @@ return [
         'nexoevents' => 'Crea eventos gratis y valida entradas con QR.',
     ],
     // PUNTO DE ADAPTACIÓN: el nombre propio del panel de esta app («Tus
-    // eventos», «Tus enlaces», «Tu agenda», «Tus links cortos», «Tus
+    // eventos», «Tus links», «Tu agenda», «Tus links cortos», «Tus
     // herramientas»; en Nexo ID, «Tu cuenta»). Va en el menú de cuenta y en la
     // hoja del celular. La ruta del panel está en config/nexo.php → chrome.
     'app' => [
-        'panel' => 'Tus enlaces',
+        'panel' => 'Tus links',
         // Nexo Links: la cuenta propia de esta app (/profile: contraseña de una
         // cuenta sin unir, borrar la cuenta). Va en el menú de cuenta y en la hoja,
-        // después de «Tus enlaces» (config/nexo.php → chrome.account_route).
+        // después de «Tus links» (config/nexo.php → chrome.account_route).
         'account' => 'Perfil',
     ],
     // Cuenta (chrome v2): el menú de la compu y la hoja del celular. Glosario
