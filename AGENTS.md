@@ -88,6 +88,37 @@ cd ~/dev-environment && docker compose up -d mysql mailpit  # shared services fi
 
 ## Accumulated context
 
+- **2026-11-26** — **Own fixes from the unified-experience review (F3, H-nexolinks-03/04/10/11/13/14/15).**
+  (a) **Publishing**: `pages.published_at` (null = unpublished: 404 for visitors, the
+  owner gets an uncached `noindex` preview with a notice). The column has **no default
+  on purpose**, so registration and Nexo ID provisioning create unpublished pages
+  without remembering to; the migration backfilled every existing page as published
+  from its own `created_at` without touching `updated_at` (test in
+  `PagePublishingTest`). Factories default to published (`->unpublished()` state).
+  Publish/hide and "change address" live in the "Your page" card on top of the
+  dashboard (`PATCH /dashboard/visibility`, `PATCH /dashboard/address` — under the
+  reserved `/dashboard` segment, so no new reserved username). (b) **Address
+  change**: `Page::changeUsername()` parks the old handle in `page_redirects` for
+  `Page::REDIRECT_DAYS` (90) while the page is published — a **302**, never 301
+  (the handle is freed later; a cached 301 could loop if the owner takes it back),
+  max `Page::MAX_REDIRECTS` (3) per page. `Page::handleIsTaken()` /
+  `UsernameAvailable` are the single availability check (registration, address
+  change and `NexoSsoUserResolver::generateUsername()`). (c) Sitemap and `noindex`:
+  only published pages that show something (a live/countdown link or a social icon).
+  Click redirects and reports 404 on unpublished pages (the owner's preview clicks
+  pass, uncounted). (d) **Nexo ID accounts** (`User::managedByNexoId()` = linked +
+  SSO on): `/profile` shows name/email read-only with "Your Nexo ID account"
+  (`<issuer>/profile`), no password forms (`PUT /password` and `PATCH /profile` are
+  403), deletion confirmed by typing the page handle; the resolver refreshes name and
+  email from the claims on every sign-in (email only if verified and free). (e)
+  **Design** is a live editor (`resources/js/design-editor.js`, `Alpine.data`):
+  preview that mirrors `pages/show` (same YIQ ink rule, pinned by a test) and a
+  `beforeunload` guard + sticky save bar; first section renamed "Page header".
+  Verified in Chromium and WebKit (43/43 each) against an isolated sqlite server.
+  (f) Copy: landing pitch no longer says "you host yourself"; help in tuteo and
+  updated for publishing; Email/Phone/Website translated; profile strings pinned in
+  tuteo; analytics links to Reports; example URL breaks only at dots/slash.
+
 - **2026-08-02** — **Ola de estandarización transversal.** Auth pasó al chrome de familia — era el único sin header, sin footer y **sin toggle de tema** en login. Los dos mails del framework son ahora clases propias encoladas con la plantilla de familia, más cuatro avisos nuevos: página denunciada (al dueño, sin identificar a quien denuncia), cambio de email (**a la dirección vieja**, que es la única que puede notar un robo de cuenta) con re-verificación automática de la nueva, contraseña cambiada y vínculo de Nexo ID. El POST de login tiene throttle de ruta (el lockout por credencial no ve una IP probando mil direcciones). 263 → 295 tests.
 - **2026-07-28** — **Nexo standard: static pages, guardians, i18n drift check.**
   (a) **Error pages**: `resources/views/components/error-layout.blade.php` +
