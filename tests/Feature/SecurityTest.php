@@ -109,3 +109,14 @@ test('public pages keep focus-visible styles on interactive elements', function 
         ->assertOk()
         ->assertSee('focus-visible:ring-2', false);
 });
+
+test('standalone (SSO off): form-action stays \'self\' even with an issuer left in the config', function () {
+    $page = Page::factory()->create();
+
+    // An instance that switched SSO off but kept NEXO_SSO_ISSUER must not keep
+    // letting its forms hand the browser to that origin.
+    config(['nexo-sso.enabled' => false, 'nexo-sso.issuer' => 'https://nexoid.alvarocdev.com']);
+
+    expect($this->get('/'.$page->username)->headers->get('Content-Security-Policy'))
+        ->toContain("form-action 'self';");
+});

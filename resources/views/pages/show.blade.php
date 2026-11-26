@@ -169,22 +169,24 @@
              happens, so its visitors are the people the policy is about), the
              report form, and the operator's attribution. Wraps instead of
              squeezing: each item is whitespace-nowrap so it moves whole to the
-             next line, and the gap is the separator. --}}
+             next line, and the gap is the separator. Each link is a 44px target
+             (min-h-11) and neutral-600 on the light theme: neutral-500 on
+             neutral-100 read 4.35:1, under AA. --}}
         <nav aria-label="{{ __('About this page') }}" @class([
-            'mt-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-14 text-center text-sm',
-            'text-neutral-500 dark:text-neutral-400' => $customBg === null,
+            'mt-auto flex flex-wrap items-center justify-center gap-x-5 pt-10 text-center text-sm',
+            'text-neutral-600 dark:text-neutral-400' => $customBg === null,
             'text-white/70' => $lightInk,
             'text-neutral-600' => $customBg !== null && ! $lightInk,
         ])>
             @if (config('nexo.attribution.url'))
-                <a href="{{ config('nexo.attribution.url') }}" rel="noopener" class="whitespace-nowrap transition hover:opacity-70">
+                <a href="{{ config('nexo.attribution.url') }}" rel="noopener" class="inline-flex min-h-11 items-center whitespace-nowrap transition hover:opacity-70">
                     {{ config('nexo.attribution.label') }}
                 </a>
             @endif
-            <a href="{{ route('legal.privacy') }}" class="whitespace-nowrap transition hover:opacity-70">
+            <a href="{{ route('legal.privacy') }}" class="inline-flex min-h-11 items-center whitespace-nowrap transition hover:opacity-70">
                 {{ __('Privacy') }}
             </a>
-            <a href="{{ route('report.create', $page->username) }}" rel="nofollow" class="whitespace-nowrap transition hover:opacity-70">
+            <a href="{{ route('report.create', $page->username) }}" rel="nofollow" class="inline-flex min-h-11 items-center whitespace-nowrap transition hover:opacity-70">
                 {{ __('Report') }}
             </a>
         </nav>

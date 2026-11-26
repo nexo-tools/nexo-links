@@ -133,3 +133,21 @@ test('the public footer follows the ink of a background the owner picked', funct
         ->and($ink('clara'))->toBe('dark')
         ->and($ink('normal'))->toBe('theme');
 });
+
+test('the page\'s own row (attribution, Privacy, Report) has 44px targets and AA ink on the default background', function (): void {
+    publicChromePage();
+    config(['nexo.attribution.url' => 'https://example.com', 'nexo.attribution.label' => 'powered by example.com']);
+
+    $html = (string) $this->get('/laherreria?lang=en')->assertOk()->getContent();
+
+    preg_match('/<nav aria-label="About this page"(.*?)<\/nav>/s', $html, $nav);
+    expect($nav[1] ?? '')->not->toBe('');
+    preg_match_all('/<a [^>]*class="([^"]*)"/', $nav[1], $classes);
+
+    // neutral-500 on neutral-100 is 4.35:1, under WCAG AA for this text size.
+    expect($nav[0])->toContain('text-neutral-600')->not->toContain('text-neutral-500')
+        ->and($classes[1])->toHaveCount(3);
+    foreach ($classes[1] as $class) {
+        expect($class)->toContain('min-h-11');
+    }
+});

@@ -45,8 +45,8 @@ const nexo = {
             'Si no fuiste tú, cambia tu contraseña y escríbenos: alguien que conocía tu contraseña inició sesión aquí y unió la cuenta.',
         'If you did not do this, write to us: someone who knew your password signed in here and linked the account.':
             'Si no fuiste tú, escríbenos: alguien que conocía tu contraseña inició sesión aquí y unió la cuenta.',
-        'If you did not do this, write to us: your email address was verified by the identity provider, so someone with access to it linked the account.':
-            'Si no fuiste tú, escríbenos: el proveedor de identidad verificó tu correo, así que alguien con acceso a él vinculó la cuenta.',
+        'If you did not do this, write to us: Nexo ID verified your email address, so someone with access to it linked the account.':
+            'Si no fuiste tú, escríbenos: Nexo ID verificó tu correo, así que alguien con acceso a él unió la cuenta.',
         'Link my account':
             'Unir mi cuenta',
         'Link this account to Nexo ID?':
@@ -117,10 +117,10 @@ const nexo = {
             'Si no lo pediste, puedes ignorar este correo: tu contraseña sigue igual.',
         'If you did not create an account, you can ignore this email.':
             'Si no creaste una cuenta, puedes ignorar este correo.',
-        'If you did not do this, change your password and write to us: your email address was verified by the identity provider, so someone with access to it linked the account.':
-            'Si no fuiste tú, cambia tu contraseña y escríbenos: el proveedor de identidad verificó tu correo, así que alguien con acceso a él vinculó la cuenta.',
+        'If you did not do this, change your password and write to us: Nexo ID verified your email address, so someone with access to it linked the account.':
+            'Si no fuiste tú, cambia tu contraseña y escríbenos: Nexo ID verificó tu correo, así que alguien con acceso a él unió la cuenta.',
         'Nexo ID was linked to your account':
-            'Se vinculó Nexo ID a tu cuenta',
+            'Tu cuenta quedó unida a Nexo ID',
         'Reset your password':
             'Restablece tu contraseña',
         'The password of your account was just changed. If it was you, there is nothing to do.':
@@ -524,8 +524,8 @@ const nexo = {
             'Se não foi você, troque sua senha e nos escreva: alguém que sabia sua senha entrou aqui e vinculou a conta.',
         'If you did not do this, write to us: someone who knew your password signed in here and linked the account.':
             'Se não foi você, escreva para nós: alguém que conhecia sua senha entrou aqui e vinculou a conta.',
-        'If you did not do this, write to us: your email address was verified by the identity provider, so someone with access to it linked the account.':
-            'Se não foi você, escreva para nós: o provedor de identidade verificou seu e-mail, então alguém com acesso a ele vinculou a conta.',
+        'If you did not do this, write to us: Nexo ID verified your email address, so someone with access to it linked the account.':
+            'Se não foi você, escreva para nós: o Nexo ID verificou seu e-mail, então alguém com acesso a ele vinculou a conta.',
         'Link my account':
             'Vincular minha conta',
         'Link this account to Nexo ID?':
@@ -596,8 +596,8 @@ const nexo = {
             'Se você não pediu, pode ignorar este e-mail: sua senha continua a mesma.',
         'If you did not create an account, you can ignore this email.':
             'Se você não criou uma conta, pode ignorar este e-mail.',
-        'If you did not do this, change your password and write to us: your email address was verified by the identity provider, so someone with access to it linked the account.':
-            'Se não foi você, troque sua senha e nos escreva: o provedor de identidade verificou seu e-mail, então alguém com acesso a ele vinculou a conta.',
+        'If you did not do this, change your password and write to us: Nexo ID verified your email address, so someone with access to it linked the account.':
+            'Se não foi você, troque sua senha e nos escreva: o Nexo ID verificou seu e-mail, então alguém com acesso a ele vinculou a conta.',
         'Nexo ID was linked to your account':
             'O Nexo ID foi vinculado à sua conta',
         'Reset your password':

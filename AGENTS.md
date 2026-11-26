@@ -136,6 +136,14 @@ cd ~/dev-environment && docker compose up -d mysql mailpit  # shared services fi
   local http instance now loads in WebKit. `SecurityTest` compares the `.htaccess` with the
   production config (HTTPS, SSO on, default hub).
   (e) **OperatorAlerts** (nexo-ops): a queued job mails the operator only when it gives up.
+  (f) **Independent review (same day)**: no security or production-data defect found; it pinned
+  what mutation testing showed loose — `PublicSurfacesSsoTest` (a returning visitor of
+  `/{username}`, `/l/*` and `/report/*` is never sent through the silent sign-in, nor the owner
+  through the re-validation; the daily inline prune really prunes), standalone `form-action`
+  stays `'self'` with an issuer left in the config — and fixed the public page's own row
+  (attribution · Privacy · Report: neutral-500 was 4.35:1 in light, now neutral-600, and 44px
+  targets) and the jargon of the «Nexo ID was linked» mail («proveedor de identidad» → Nexo ID,
+  «vincular» → «unir» in Spanish, as in the UI).
   **Deploy notes**: migration `2026_11_26_000000_create_nexo_sso_revocations_table` (additive);
   env `NEXO_AUTH_MODE=transition`, `NEXO_AUTH_TRANSITION_UNTIL=2027-01-31`,
   `NEXO_SSO_POST_LOGOUT_REDIRECT_URI=` (empty = `<APP_URL>/auth/nexo/signed-out`),
