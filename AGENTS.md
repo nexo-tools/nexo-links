@@ -88,6 +88,61 @@ cd ~/dev-environment && docker compose up -d mysql mailpit  # shared services fi
 
 ## Accumulated context
 
+- **2026-11-26** — **Unified experience, F3 batch 2: session v2.1 (transition), chrome v2.1, D8,
+  OperatorAlerts.** Copied from the standards templates (`~/alvaro/templates/nexo-sso-client`,
+  `nexo-ui`, `nexo-ops`; references: nexoshort for the session, nexotools for the chrome,
+  nexoevents for the alerts). Identical files are byte-identical to the templates; the adaptation
+  points are listed here.
+  (a) **Session v2.1** (Nexo ID controls the session: back-channel logout, 15-min re-validation,
+  `/auth/nexo/enter`, signed-out screen, «Link my account», «First time in Nexo Links?», 419 on
+  logout, JWKS rotation). Adaptation points: `config('nexo-sso.home') = '/dashboard'`; silent and
+  re-validation exclusions `l/*`, `report/*`, routes `page.show` and `fallback`;
+  `NexoSsoUserResolver` keeps `newUser()` provisioning the mandatory page (unpublished, handle from
+  `generateUsername()` → `Page::handleIsTaken()`), `refreshFromClaims()` on every sign-in matched
+  by `sub` (inside `find()`, the one edit outside the marked points: Nexo ID owns a linked
+  account's name and email — NexoIdAccountProfileTest), and `linked()` queues `NexoIdLinked`
+  (`$how` = by email / explicit; its text depends on the auth mode) to the account's own address.
+  The three session screens wrap in `<x-chrome-layout>`. The `add_nexo_id_sub` migration keeps its
+  own filename (`2026_07_23_…`, already run in production; same content as the template's
+  `2026_01_01_…`). `EnsureLocalAuth` gates `POST /login`, registration (`:register`) and
+  forgot/reset (`:password`) in `routes/auth.php`; `LoginRequest` refuses linked accounts in
+  transition and only honours «remember» when `NexoAuthMode::allowsRemember()`; the reset link and
+  the reset itself refuse linked accounts in transition (same answer as a sent link / an expired
+  token). Prune is scheduled inline. **Production runs `NEXO_AUTH_MODE=transition` until
+  `NEXO_AUTH_TRANSITION_UNTIL=2027-01-31`** (D2: 16 local accounts, 15 verified, with live pages):
+  «Continuar con Nexo ID» first, password folded and only for unlinked accounts, no local
+  sign-up, the panel banner offers «Unir mi cuenta» (POST, any email, confirmed on
+  «¿Unir esta cuenta a Nexo ID?»); from 2027-02-01 it behaves as `sso`. `TransitionModeTest`
+  walks both join paths on the real routes and pins that the public page is byte-identical after
+  joining.
+  (b) **Chrome v2.1**: one header for every layout (`partials/header` → `<x-nexo-header>` with the
+  Links · Estadísticas · Diseño nav when signed in), account menu «Tus enlaces · Perfil · Tu cuenta
+  Nexo ID · Centro de ayuda · Cerrar sesión», one phone button and sheet (the old tab row and the
+  name button that overflowed to 511px are gone, H-nexolinks-02), titles «<Página> — Nexo Links»,
+  login through `<x-nexo-sign-in-options>`, landing CTAs from `NexoChrome`,
+  `Route::fallback(...)->name('fallback')` as the last route (the `/{username}` catch-all only
+  covers one segment), `NexoNoStore`, confirmations in `data-confirm`, beacon emitter v2.1. The
+  local «Perfil» entry is the one addition to the template (proposed as a template fix):
+  `NexoChrome::appAccountUrl()` from `config('nexo.chrome.account_route')` + `nexo.app.account`.
+  (c) **D8**: `/{username}` has no tool header; `<x-nexo-public-footer>` (language, theme, «Hecho
+  con Nexo Links», `data-ink` following the owner's background) below the page's own row
+  (attribution, Privacy, Report). The «Editar» chip is rendered only on the owner's render, which
+  never touches the page cache and goes out `no-store, private`; the shared cached render is made
+  with the request's query string set aside (no visitor's `?fbclid=` baked into everybody's copy).
+  The public page loads `resources/js/public.js` (Alpine + nexo-ui only). `PublicPageChromeTest`.
+  (d) **Headers**: CSP `form-action 'self' <issuer origin>` with SSO on (the `.htaccess` carries
+  `https://nexoid.alvarocdev.com`), `connect-src` from `NEXO_BEACON_ENDPOINT`, and
+  `upgrade-insecure-requests` only when `$request->isSecure()` (the `.htaccess` keeps it) — a
+  local http instance now loads in WebKit. `SecurityTest` compares the `.htaccess` with the
+  production config (HTTPS, SSO on, default hub).
+  (e) **OperatorAlerts** (nexo-ops): a queued job mails the operator only when it gives up.
+  **Deploy notes**: migration `2026_11_26_000000_create_nexo_sso_revocations_table` (additive);
+  env `NEXO_AUTH_MODE=transition`, `NEXO_AUTH_TRANSITION_UNTIL=2027-01-31`,
+  `NEXO_SSO_POST_LOGOUT_REDIRECT_URI=` (empty = `<APP_URL>/auth/nexo/signed-out`),
+  `NEXO_SSO_BACKCHANNEL=true`, `NEXO_SSO_RECHECK_MINUTES=15`; on Nexo ID:
+  `php artisan nexo:sso-client:update <client_id> --backchannel=https://nexolinks.alvarocdev.com/auth/nexo/backchannel-logout --add-redirect=https://nexolinks.alvarocdev.com/auth/nexo/signed-out`;
+  `php artisan cache:clear` (the cached public pages carry the old footer and asset hashes).
+
 - **2026-11-26** — **Own fixes from the unified-experience review (F3, H-nexolinks-03/04/10/11/13/14/15).**
   (a) **Publishing**: `pages.published_at` (null = unpublished: 404 for visitors, the
   owner gets an uncached `noindex` preview with a notice). The column has **no default

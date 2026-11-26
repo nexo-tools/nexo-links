@@ -33,5 +33,12 @@
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
         <env name="NEXO_SSO_ENABLED" value="true"/>
+        <!-- The rest of the SSO / auth-mode contract pinned, so the suite never
+             depends on the developer's .env (nexo-sso-client README, Tests). -->
+        <env name="NEXO_SSO_ISSUER" value=""/>
+        <env name="NEXO_SSO_POST_LOGOUT_REDIRECT_URI" value=""/>
+        <env name="NEXO_AUTH_MODE" value="local"/>
+        <env name="NEXO_AUTH_TRANSITION_UNTIL" value=""/>
+        <env name="NEXO_ECOSYSTEM_CURRENT" value="nexolinks"/>
     </php>
 </phpunit>

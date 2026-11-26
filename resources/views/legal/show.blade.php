@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <x-nexo-seo :title="$content['title'].' · '.config('app.name')" :description="$content['intro']" />
+    <x-nexo-seo :title="\App\Support\NexoChrome::pageTitle($content['title'])" :description="$content['intro']" />
 
     @include('partials.brand-head')
 
@@ -17,7 +17,7 @@
         {{ __('Skip to content') }}
     </a>
 
-    <x-nexo-header brand="Nexo Links" mark="/ecosystem/nexolinks.svg" :home="url('/')" />
+    @include('partials.header')
 
     <main id="main" class="flex-1 px-4 py-10">
         <article class="mx-auto w-full max-w-2xl rounded-2xl bg-surface p-6 shadow-sm sm:p-8">

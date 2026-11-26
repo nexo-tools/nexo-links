@@ -15,7 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-nexo-seo
-        :title="$title.' · '.config('app.name')"
+        :title="\App\Support\NexoChrome::pageTitle($title)"
         :description="$message"
         :hreflang="false"
         :noindex="true" />
@@ -29,7 +29,7 @@
         {{ __('Skip to content') }}
     </a>
 
-    <x-nexo-header brand="Nexo Links" mark="/ecosystem/nexolinks.svg" :home="url('/')" />
+    @include('partials.header')
 
     <main id="main" class="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center">
         <p class="text-6xl font-bold tabular-nums text-brand-700 dark:text-brand-400">{{ $code }}</p>

@@ -52,9 +52,9 @@ test('reordering busts the public page cache', function () {
 test('each locale gets its own cached copy', function () {
     $page = Page::factory()->create();
 
-    $this->get('/'.$page->username.'?lang=es')->assertOk()->assertSee('Crea la tuya');
+    $this->get('/'.$page->username.'?lang=es')->assertOk()->assertSee('Hecho con Nexo Links');
     $this->flushSession();
-    $this->get('/'.$page->username.'?lang=en')->assertOk()->assertSee('Create yours');
+    $this->get('/'.$page->username.'?lang=en')->assertOk()->assertSee('Made with Nexo Links');
 });
 
 test('the sitemap lists public pages with the right content type', function () {

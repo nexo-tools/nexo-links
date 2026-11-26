@@ -239,21 +239,21 @@ test('without a banner the ring still wraps the avatar or the initial', function
     'initial placeholder' => [null],
 ]);
 
-test('the public footer wraps and never breaks an item in two', function () {
-    config(['nexo.attribution.label' => 'powered by alvarocdev.com']);
+test('the page links wrap and never break an item in two', function () {
+    config(['nexo.attribution.label' => 'powered by alvarocdev.com', 'nexo.attribution.url' => 'https://alvarocdev.com']);
     $page = Page::factory()->create();
 
     $xpath = publicPageXPath((string) $this->get('/'.$page->username)->assertOk()->getContent());
-    $footer = $xpath->query('//main/footer')->item(0);
+    $footer = $xpath->query('//main/nav')->item(0);
 
     expect($footer)->not->toBeNull()
         ->and(classesOf($footer))->toContain('flex-wrap');
 
-    // Every item (attribution, "Create yours", the language switcher, Privacy,
-    // Report) moves to the next line whole instead of breaking inside — what
-    // split "Create yours" in three lines on desktop.
+    // Every item (attribution, Privacy, Report) moves to the next line whole
+    // instead of breaking inside. Language and theme live in the family's
+    // public footer under <main> since D8.
     $items = $xpath->query('./*', $footer);
-    expect($items->length)->toBe(5);
+    expect($items->length)->toBe(3);
     foreach ($items as $item) {
         expect(classesOf($item))->toContain('whitespace-nowrap');
     }

@@ -191,8 +191,11 @@
                 </div>
 
                 {{-- Save bar. Sticks to the bottom of the screen while there are
-                     unsaved changes, so they cannot scroll out of mind. --}}
-                <div class="sticky bottom-0 z-10 -mx-4 border-t border-line bg-surface px-4 py-3 sm:mx-0 sm:rounded-lg sm:border sm:shadow-sm"
+                     unsaved changes, so they cannot scroll out of mind. Edge to
+                     edge on a phone like the cards above it: the form has no side
+                     padding there, so a negative margin pushed the bar 16px past
+                     both edges of the screen (the page scrolled sideways). --}}
+                <div class="sticky bottom-0 z-10 border-t border-line bg-surface px-4 py-3 sm:rounded-lg sm:border sm:shadow-sm"
                      data-save-bar>
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                         <x-primary-button x-bind:disabled="sending" x-bind:aria-busy="sending">{{ __('Save') }}</x-primary-button>

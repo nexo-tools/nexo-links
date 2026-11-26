@@ -11,7 +11,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <x-nexo-seo :title="config('app.name').' — '.$title" :description="$description" />
+    {{-- «Nexo Links — <tagline>» (STANDARD «Títulos», PageTitleTest). --}}
+    <x-nexo-seo :title="\App\Support\NexoChrome::homeTitle($title)" :description="$description" />
 
     @include('partials.brand-head')
 
@@ -24,21 +25,10 @@
         {{ __('Skip to content') }}
     </a>
 
-    {{-- Standard full-width ecosystem chrome: same header/footer and element
-         order as nexotools/nexoid (wordmark + nav + app-switcher + locale +
-         theme + account). Only the hero carries a primary CTA (design.md,
-         "CTA voice"), so the header's account action is the ghost sign-in —
-         a second solid violet button a few pixels away, with a different verb,
-         was competing with the one that answers the claim. --}}
-    <x-nexo-header brand="Nexo Links" mark="/ecosystem/nexolinks.svg" :home="url('/')">
-        <x-slot:actions>
-            @auth
-                <a href="{{ route('dashboard') }}" class="nexo-btn nexo-btn--ghost">{{ __('Dashboard') }}</a>
-            @else
-                <a href="{{ route('login') }}" class="nexo-btn nexo-btn--ghost nexo-header__auth">{{ __('Sign in') }}</a>
-            @endauth
-        </x-slot:actions>
-    </x-nexo-header>
+    {{-- The same header as every other layout (chrome v2, partials.header).
+         Its «Iniciar sesión» is a ghost: only the hero carries a primary CTA
+         (design.md, "CTA voice"). --}}
+    @include('partials.header')
 
     <main id="main" class="flex-1">
         {{ $slot }}

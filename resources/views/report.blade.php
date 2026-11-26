@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
 
-    <title>{{ __('Report this page') }} · {{ config('app.name') }}</title>
+    <title>{{ \App\Support\NexoChrome::pageTitle(__('Report this page')) }}</title>
 
     @include('partials.brand-head')
 

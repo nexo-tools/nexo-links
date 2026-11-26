@@ -15,3 +15,35 @@
 [x-cloak] {
     display: none !important;
 }
+
+/* D8 — the public footer (x-nexo-public-footer) of a page whose owner picked
+   their own background. The tokens follow <html data-theme>, but on that page
+   the ink follows the background (pages/show, the same YIQ rule): a dark
+   background gets light ink whatever the theme, a light one dark ink. Scoped
+   to the footer, so the shared nexo-ui.css stays identical. */
+.nexo-public-footer[data-ink="light"] {
+    --nexo-text: var(--nexo-slate-50);
+    --nexo-text-muted: rgb(255 255 255 / 0.78);
+    --nexo-border: rgb(255 255 255 / 0.2);
+    --nexo-border-control: rgb(255 255 255 / 0.55);
+    --nexo-bg-subtle: rgb(255 255 255 / 0.12);
+    --nexo-surface: rgb(2 6 23 / 0.55);
+    --nexo-link: var(--nexo-slate-50);
+    --nexo-ring: var(--nexo-slate-50);
+    --nexo-primary: var(--nexo-slate-50);
+    --nexo-primary-subtle: rgb(255 255 255 / 0.2);
+    --nexo-primary-subtle-fg: var(--nexo-slate-50);
+}
+.nexo-public-footer[data-ink="dark"] {
+    --nexo-text: var(--nexo-slate-900);
+    --nexo-text-muted: var(--nexo-slate-700);
+    --nexo-border: rgb(15 23 42 / 0.15);
+    --nexo-border-control: var(--nexo-slate-600);
+    --nexo-bg-subtle: rgb(15 23 42 / 0.06);
+    --nexo-surface: rgb(255 255 255 / 0.85);
+    --nexo-link: var(--nexo-slate-900);
+    --nexo-ring: var(--nexo-slate-900);
+    --nexo-primary: var(--nexo-slate-900);
+    --nexo-primary-subtle: rgb(15 23 42 / 0.1);
+    --nexo-primary-subtle-fg: var(--nexo-slate-900);
+}

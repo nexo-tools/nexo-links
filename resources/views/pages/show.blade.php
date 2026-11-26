@@ -16,7 +16,7 @@
          rather than `website`, and there is no hreflang set because a storefront
          has no translated twin — it renders whatever the owner wrote, in one
          language. The shared component would flatten all of that. --}}
-    <title>{{ '@'.$page->username }} · {{ config('app.name') }}</title>
+    <title>{{ \App\Support\NexoChrome::pageTitle('@'.$page->username) }}</title>
     <meta name="description" content="{{ $page->bio ?? '@'.$page->username.' links' }}">
     <link rel="canonical" href="{{ route('page.show', $page->username) }}">
     @if ($noindex ?? false)
@@ -26,7 +26,7 @@
     @endif
 
     <meta property="og:type" content="profile">
-    <meta property="og:title" content="{{ '@'.$page->username }} · {{ config('app.name') }}">
+    <meta property="og:title" content="{{ \App\Support\NexoChrome::pageTitle('@'.$page->username) }}">
     <meta property="og:description" content="{{ $page->bio ?? '@'.$page->username.' links' }}">
     <meta property="og:url" content="{{ route('page.show', $page->username) }}">
     @if ($page->avatar_path)
@@ -36,10 +36,12 @@
 
     @include('partials.brand-head')
 
-    @vite('resources/css/app.css')
+    {{-- public.js, not app.js: Alpine and the shared chrome (the footer's
+         theme toggle) and nothing of the panel — no editor, no beacon. --}}
+    @vite(['resources/css/app.css', 'resources/js/public.js'])
 </head>
 <body @class([
-        'min-h-screen font-sans antialiased',
+        'flex min-h-screen flex-col font-sans antialiased',
         'bg-neutral-100 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-50' => $customBg === null,
         'text-neutral-50' => $lightInk,
         'text-neutral-900' => $customBg !== null && ! $lightInk,
@@ -55,7 +57,7 @@
             <a href="{{ route('dashboard') }}" class="ms-1 font-semibold underline hover:no-underline">{{ __('Publish it from your dashboard') }}</a>
         </div>
     @endif
-    <main class="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 pb-8 {{ $page->banner_path ? 'pt-5' : 'pt-14 sm:pt-20' }}">
+    <main class="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-8 {{ $page->banner_path ? 'pt-5' : 'pt-14 sm:pt-20' }}">
         <header class="text-center">
             @if ($page->banner_path)
                 <img src="{{ Storage::url($page->banner_path) }}" alt=""
@@ -162,35 +164,41 @@
             </nav>
         @endif
 
-        {{-- Wraps instead of squeezing: the row is wider than max-w-md in every
-             language, and a nowrap flex row overflowed both edges on a phone
-             while "Create yours" broke into three lines on desktop. Each item is
-             whitespace-nowrap so it moves whole to the next line, and the gap is
-             the separator — a "·" would dangle at the start or end of a line. --}}
-        <footer @class([
+        {{-- What a visitor of this page may need from the instance: its
+             privacy policy (this page is where the cookieless click measurement
+             happens, so its visitors are the people the policy is about), the
+             report form, and the operator's attribution. Wraps instead of
+             squeezing: each item is whitespace-nowrap so it moves whole to the
+             next line, and the gap is the separator. --}}
+        <nav aria-label="{{ __('About this page') }}" @class([
             'mt-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-14 text-center text-sm',
             'text-neutral-500 dark:text-neutral-400' => $customBg === null,
             'text-white/70' => $lightInk,
             'text-neutral-600' => $customBg !== null && ! $lightInk,
         ])>
-            <a href="{{ config('nexo.attribution.url') }}" rel="noopener" class="whitespace-nowrap transition hover:opacity-70">
-                {{ config('nexo.attribution.label') }}
-            </a>
-            <a href="{{ route('home') }}" class="whitespace-nowrap transition hover:opacity-70">
-                {{ __('Create yours') }}
-            </a>
-            <x-language-switcher class="gap-1.5 whitespace-nowrap" />
-            {{-- Privacy only (not the whole legal pair): this page is where the
-                 cookieless click measurement happens, so its visitors are the
-                 people the policy is about. The owner-facing chrome carries both. --}}
+            @if (config('nexo.attribution.url'))
+                <a href="{{ config('nexo.attribution.url') }}" rel="noopener" class="whitespace-nowrap transition hover:opacity-70">
+                    {{ config('nexo.attribution.label') }}
+                </a>
+            @endif
             <a href="{{ route('legal.privacy') }}" class="whitespace-nowrap transition hover:opacity-70">
                 {{ __('Privacy') }}
             </a>
             <a href="{{ route('report.create', $page->username) }}" rel="nofollow" class="whitespace-nowrap transition hover:opacity-70">
                 {{ __('Report') }}
             </a>
-        </footer>
+        </nav>
     </main>
+
+    {{-- D8 (CONTRATO-F3 §5.4): a public page carries no tool header — whoever
+         opens it visits a person, not Nexo — only the family's public footer:
+         language, theme, «Hecho con Nexo Links» and, for the owner with a
+         session, the «Editar» chip. $editUrl is set ONLY on the owner's own
+         render, which is never cached (PublicPageController): the cached page
+         every visitor shares is rendered without it. data-ink lets the footer
+         follow the ink of a background the owner picked. --}}
+    <x-nexo-public-footer :edit-url="$editUrl ?? null"
+        data-ink="{{ $customBg === null ? 'theme' : ($lightInk ? 'light' : 'dark') }}" />
 
     @if ($links->contains(fn ($link) => $link->isUpcoming()))
         {{-- STRICT CSP: this inline countdown is allow-listed by its exact sha256

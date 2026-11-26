@@ -46,13 +46,13 @@ test('the landing links to the repository', function () {
     $this->get('/')->assertOk()->assertSee(config('nexo.repository_url'));
 });
 
-test('public pages link back home with a create-yours CTA', function () {
+test('public pages link back to the product with «Made with Nexo Links» (D8)', function () {
     $page = Page::factory()->create();
 
-    $this->get('/'.$page->username)
+    $this->get('/'.$page->username.'?lang=en')
         ->assertOk()
-        ->assertSee('Create yours')
-        ->assertSee(route('home'));
+        ->assertSee('Made with Nexo Links')
+        ->assertSee('href="'.config('nexo-ecosystem.tools.nexolinks.url').'"', false);
 });
 
 // H-nexolinks-11: "a page you host yourself" told people signing up on a hosted

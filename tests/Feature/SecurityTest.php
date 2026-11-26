@@ -17,14 +17,32 @@ test('security headers are sent on public pages', function () {
     expect($response->headers->get('Content-Security-Policy'))
         ->toContain("default-src 'self'")
         ->toContain("frame-ancestors 'none'")
-        ->toContain("object-src 'none'")
+        ->toContain("object-src 'none'");
+});
+
+test('upgrade-insecure-requests only over https, so a local http instance loads in WebKit', function () {
+    $page = Page::factory()->create();
+
+    // nexo-ui v2.1 (CONTRATO-F3 §0.1 item 8): on plain http WebKit upgrades every
+    // same-origin asset and form to https://, which nothing answers there.
+    expect($this->get('http://localhost/'.$page->username)->headers->get('Content-Security-Policy'))
+        ->not->toContain('upgrade-insecure-requests');
+    expect($this->get('https://localhost/'.$page->username)->headers->get('Content-Security-Policy'))
         ->toContain('upgrade-insecure-requests');
 });
 
 test('the htaccess CSP stays in sync with the middleware', function () {
     $page = Page::factory()->create();
 
-    $middlewarePolicy = $this->get('/'.$page->username)
+    // The policy production serves: HTTPS, SSO on against the production Nexo
+    // ID, and the default hub (config/nexo.php) for the beacon.
+    config([
+        'nexo-sso.enabled' => true,
+        'nexo-sso.issuer' => 'https://nexoid.alvarocdev.com',
+        'nexo.beacon.endpoint' => 'https://nexotools.alvarocdev.com/beacon',
+    ]);
+
+    $middlewarePolicy = $this->get('https://localhost/'.$page->username)
         ->headers->get('Content-Security-Policy');
 
     $htaccess = file_get_contents(public_path('.htaccess'));

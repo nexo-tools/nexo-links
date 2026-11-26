@@ -91,7 +91,7 @@
 
                     @if ($published)
                         <form method="POST" action="{{ route('page.visibility') }}"
-                              @submit="confirm(@js(__('Hide your page? Visitors will get "Page not found" until you publish it again. Your links and numbers stay as they are.'))) || $event.preventDefault()">
+                              data-confirm="{{ __('Hide your page? Visitors will get "Page not found" until you publish it again. Your links and numbers stay as they are.') }}">
                             @csrf
                             @method('PATCH')
                             <input type="hidden" name="published" value="0">
@@ -103,7 +103,7 @@
                 <form id="page-address-form" method="POST" action="{{ route('page.address') }}"
                       x-show="editingAddress" x-cloak class="mt-4 space-y-3 border-t border-line pt-4"
                       @if ($published)
-                          @submit="confirm(@js(__('Change the address of your page? The current one only keeps redirecting for :days days.', ['days' => \App\Models\Page::REDIRECT_DAYS]))) || $event.preventDefault()"
+                          data-confirm="{{ __('Change the address of your page? The current one only keeps redirecting for :days days.', ['days' => \App\Models\Page::REDIRECT_DAYS]) }}"
                       @endif
                       >
                     @csrf
@@ -249,7 +249,7 @@
 
                                     <button type="button" @click="editing = ! editing" x-bind:aria-expanded="editing" class="inline-flex min-h-11 items-center text-sm text-muted underline hover:text-ink">{{ __('Edit') }}</button>
 
-                                    <form method="POST" action="{{ route('links.destroy', $link) }}" @submit="confirm('{{ __('Delete this link?') }}') || $event.preventDefault()">
+                                    <form method="POST" action="{{ route('links.destroy', $link) }}" data-confirm="{{ __('Delete this link?') }}">
                                         @csrf
                                         @method('DELETE')
                                         <button class="inline-flex min-h-11 items-center text-sm text-danger underline hover:no-underline">{{ __('Delete') }}</button>
@@ -293,7 +293,7 @@
                             <li class="flex items-center gap-2 rounded-full border border-line py-1 ps-3 pe-1">
                                 <span class="text-sm text-ink">{{ $social->label() }}</span>
                                 <span class="text-sm text-muted max-w-32 truncate">{{ $social->value }}</span>
-                                <form method="POST" action="{{ route('socials.destroy', $social) }}" @submit="confirm(@js(__('Remove this social icon?'))) || $event.preventDefault()">
+                                <form method="POST" action="{{ route('socials.destroy', $social) }}" data-confirm="{{ __('Remove this social icon?') }}">
                                     @csrf
                                     @method('DELETE')
                                     <button class="flex h-6 w-6 items-center justify-center rounded-full text-muted hover:bg-danger-subtle hover:text-danger-subtle-fg" aria-label="{{ __('Remove :platform', ['platform' => $social->label()]) }}">×</button>

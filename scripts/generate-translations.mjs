@@ -21,6 +21,70 @@ const PAGINATION_KEYS = ['next', 'previous'];
 // Nexo-specific strings (and tone overrides). Keys are the English source.
 const nexo = {
     es: {
+        'About this page':
+            'Sobre esta página',
+        'Create my account':
+            'Crear mi cuenta',
+        'First time in :app?':
+            '¿Primera vez en :app?',
+        'For your security, we also closed your session here. Sign in again to continue.':
+            'Por seguridad, también cerramos tu sesión aquí. Vuelve a entrar para continuar.',
+        'From :date, sign-in is only with Nexo ID.':
+            'Desde el :date se entra solo con Nexo ID.',
+        'From now on you sign in here with your Nexo ID — nothing else changed.':
+            'Desde ahora entras aquí con tu Nexo ID: no cambió nada más.',
+        'Go to the home page':
+            'Ir a la portada',
+        'I already have an account with another email':
+            'Ya tengo una cuenta con otro email',
+        'If that Nexo ID account is yours, link them: from then on you sign in here with Nexo ID. If it is not yours, choose «Not now».':
+            'Si esa cuenta de Nexo ID es tuya, únelas: desde entonces entras aquí con Nexo ID. Si no es tuya, elige «Ahora no».',
+        'If you already have one, sign in with its email and password within 15 minutes: then you can link it to this Nexo ID.':
+            'Si ya tienes una, inicia sesión con su email y su contraseña en los próximos 15 minutos: después podrás unirla a este Nexo ID.',
+        'If you did not do this, change your password and write to us: someone who knew your password signed in here and linked the account.':
+            'Si no fuiste tú, cambia tu contraseña y escríbenos: alguien que conocía tu contraseña inició sesión aquí y unió la cuenta.',
+        'If you did not do this, write to us: someone who knew your password signed in here and linked the account.':
+            'Si no fuiste tú, escríbenos: alguien que conocía tu contraseña inició sesión aquí y unió la cuenta.',
+        'If you did not do this, write to us: your email address was verified by the identity provider, so someone with access to it linked the account.':
+            'Si no fuiste tú, escríbenos: el proveedor de identidad verificó tu correo, así que alguien con acceso a él vinculó la cuenta.',
+        'Link my account':
+            'Unir mi cuenta',
+        'Link this account to Nexo ID?':
+            '¿Unir esta cuenta a Nexo ID?',
+        'Nexo ID account':
+            'Cuenta de Nexo ID',
+        'Not now':
+            'Ahora no',
+        'Sign in again':
+            'Volver a entrar',
+        'Sign in with the email and password of your :app account. Then you can link it to the Nexo ID :email.':
+            'Inicia sesión con el email y la contraseña de tu cuenta de :app. Después podrás unirla al Nexo ID :email.',
+        'Soon, sign-in will be only with Nexo ID.':
+            'Pronto se entrará solo con Nexo ID.',
+        'That Nexo ID account is already linked to another :app account.':
+            'Esa cuenta de Nexo ID ya está unida a otra cuenta de :app.',
+        'This account already signs in with Nexo ID.':
+            'Esta cuenta ya entra con Nexo ID.',
+        'This account is already linked to another Nexo ID account.':
+            'Esta cuenta ya está unida a otra cuenta de Nexo ID.',
+        'You can link this account to a Nexo ID with a different email.':
+            'Puedes unir esta cuenta a un Nexo ID con otro email.',
+        'You signed in to Nexo ID as :email, and no :app account uses that email yet.':
+            'Iniciaste sesión en Nexo ID como :email y todavía no hay una cuenta de :app con ese email.',
+        'You signed out of all of Nexo':
+            'Cerraste sesión en todo Nexo',
+        'Your :app account':
+            'Tu cuenta de :app',
+        'Your Nexo ID session ended':
+            'Tu sesión de Nexo ID terminó',
+        'Your Nexo ID sign-in expired. Please try again.':
+            'Tu inicio de sesión con Nexo ID venció. Inténtalo de nuevo.',
+        'Your account is now linked to Nexo ID. From now on, sign in with Nexo ID.':
+            'Listo: tu cuenta quedó unida a Nexo ID. Desde ahora, inicia sesión con Nexo ID.',
+        'Your account was not linked. Please try again.':
+            'No se unió tu cuenta. Inténtalo de nuevo.',
+        'Your session ended in Nexo ID and in every Nexo tool on this device.':
+            'Se cerró tu sesión en Nexo ID y en todas las herramientas de Nexo de este dispositivo.',
         'If it was not you, write to us now: whoever changed it can already receive everything we send about this account.':
             'Si no fuiste tú, escríbenos ahora: quien lo cambió ya puede recibir todo lo que enviamos sobre esta cuenta.',
         'Reason given':
@@ -436,6 +500,70 @@ const nexo = {
             'Sitio web',
     },
     pt: {
+        'About this page':
+            'Sobre esta página',
+        'Create my account':
+            'Criar minha conta',
+        'First time in :app?':
+            'Primeira vez no :app?',
+        'For your security, we also closed your session here. Sign in again to continue.':
+            'Por segurança, também encerramos sua sessão aqui. Entre de novo para continuar.',
+        'From :date, sign-in is only with Nexo ID.':
+            'A partir de :date, o acesso é só com o Nexo ID.',
+        'From now on you sign in here with your Nexo ID — nothing else changed.':
+            'A partir de agora você entra aqui com seu Nexo ID: nada mais mudou.',
+        'Go to the home page':
+            'Ir para a página inicial',
+        'I already have an account with another email':
+            'Já tenho uma conta com outro e-mail',
+        'If that Nexo ID account is yours, link them: from then on you sign in here with Nexo ID. If it is not yours, choose «Not now».':
+            'Se essa conta do Nexo ID é sua, vincule as duas: a partir daí você entra aqui com o Nexo ID. Se não é sua, escolha «Agora não».',
+        'If you already have one, sign in with its email and password within 15 minutes: then you can link it to this Nexo ID.':
+            'Se você já tem uma, entre com o e-mail e a senha dela nos próximos 15 minutos: depois você poderá vinculá-la a este Nexo ID.',
+        'If you did not do this, change your password and write to us: someone who knew your password signed in here and linked the account.':
+            'Se não foi você, troque sua senha e nos escreva: alguém que sabia sua senha entrou aqui e vinculou a conta.',
+        'If you did not do this, write to us: someone who knew your password signed in here and linked the account.':
+            'Se não foi você, escreva para nós: alguém que conhecia sua senha entrou aqui e vinculou a conta.',
+        'If you did not do this, write to us: your email address was verified by the identity provider, so someone with access to it linked the account.':
+            'Se não foi você, escreva para nós: o provedor de identidade verificou seu e-mail, então alguém com acesso a ele vinculou a conta.',
+        'Link my account':
+            'Vincular minha conta',
+        'Link this account to Nexo ID?':
+            'Vincular esta conta ao Nexo ID?',
+        'Nexo ID account':
+            'Conta do Nexo ID',
+        'Not now':
+            'Agora não',
+        'Sign in again':
+            'Entrar de novo',
+        'Sign in with the email and password of your :app account. Then you can link it to the Nexo ID :email.':
+            'Entre com o e-mail e a senha da sua conta do :app. Depois você poderá vinculá-la ao Nexo ID :email.',
+        'Soon, sign-in will be only with Nexo ID.':
+            'Em breve, o acesso será só com o Nexo ID.',
+        'That Nexo ID account is already linked to another :app account.':
+            'Essa conta do Nexo ID já está vinculada a outra conta do :app.',
+        'This account already signs in with Nexo ID.':
+            'Esta conta já entra com o Nexo ID.',
+        'This account is already linked to another Nexo ID account.':
+            'Esta conta já está vinculada a outra conta do Nexo ID.',
+        'You can link this account to a Nexo ID with a different email.':
+            'Você pode vincular esta conta a um Nexo ID com outro e-mail.',
+        'You signed in to Nexo ID as :email, and no :app account uses that email yet.':
+            'Você entrou no Nexo ID como :email e ainda não há uma conta do :app com esse e-mail.',
+        'You signed out of all of Nexo':
+            'Você saiu de todo o Nexo',
+        'Your :app account':
+            'Sua conta do :app',
+        'Your Nexo ID session ended':
+            'Sua sessão do Nexo ID terminou',
+        'Your Nexo ID sign-in expired. Please try again.':
+            'Seu login com o Nexo ID expirou. Tente novamente.',
+        'Your account is now linked to Nexo ID. From now on, sign in with Nexo ID.':
+            'Pronto: sua conta foi vinculada ao Nexo ID. A partir de agora, entre com o Nexo ID.',
+        'Your account was not linked. Please try again.':
+            'Sua conta não foi vinculada. Tente novamente.',
+        'Your session ended in Nexo ID and in every Nexo tool on this device.':
+            'Sua sessão foi encerrada no Nexo ID e em todas as ferramentas do Nexo neste dispositivo.',
         'If it was not you, write to us now: whoever changed it can already receive everything we send about this account.':
             'Se não foi você, nos escreva agora: quem mudou já pode receber tudo o que enviamos sobre esta conta.',
         'Reason given':

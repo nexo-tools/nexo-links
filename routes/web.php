@@ -51,6 +51,7 @@ Route::get('/robots.txt', function () {
         'Disallow: /profile',
         'Disallow: /login',
         'Disallow: /register',
+        'Disallow: /auth/',
         '',
         'Sitemap: '.route('sitemap'),
     ];
@@ -94,11 +95,21 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-// Nexo ID SSO client. No-op in standalone mode (NEXO_SSO_ENABLED unset); must be
-// required before the catch-all so /auth/nexo/* can never be shadowed.
+// Nexo ID SSO client (nexo-sso-client v2.1). No-op in standalone mode
+// (NEXO_SSO_ENABLED unset): no route exists. Required before the catch-all so
+// /auth/nexo/* can never be shadowed. SetLocale rides the whole web group here,
+// so the signed-out screen already speaks the person's language.
 require __DIR__.'/nexo-sso.php';
 
-// Catch-all public page route: must stay last so it never shadows app routes.
+// Catch-all public page route: must stay right before the fallback so it never
+// shadows app routes.
 Route::get('/{username}', [PublicPageController::class, 'show'])
     ->where('username', '[a-z0-9]+(?:[-_][a-z0-9]+)*')
     ->name('page.show');
+
+// The 404 of any other URL (two segments and up, or one the handle pattern
+// rejects) renders INSIDE the web group, so it knows who is signed in and shows
+// the header with the account (chrome v2, HeaderEverywhereTest). The silent SSO
+// attempt and the re-validation skip it (nexo-sso: fallback routes are
+// excluded). A POST to an unknown URL still answers the generic 405.
+Route::fallback(fn () => abort(404))->name('fallback');

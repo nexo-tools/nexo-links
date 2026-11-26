@@ -25,27 +25,37 @@ class PublicPageController extends Controller
             return $this->redirectFromOldHandle($username);
         }
 
+        $owner = $request->user()?->is($page->user) === true;
+
         if (! $page->isPublished()) {
             // An unpublished page does not exist for anybody but its owner, who
             // gets a live preview: never cached (the shared cache serves visitors)
             // and never indexed.
-            abort_unless($request->user()?->is($page->user), 404);
+            abort_unless($owner, 404);
 
-            return response($this->render($page, preview: true))
+            return response($this->render($page, preview: true, owner: true))
                 ->header('X-Robots-Tag', 'noindex')
+                ->header('Cache-Control', 'no-store, private');
+        }
+
+        // The owner with a session gets the «Editar» chip (D8), so their render
+        // is theirs alone: never written to nor read from the shared cache, and
+        // never kept by the browser.
+        if ($owner) {
+            return response($this->render($page, owner: true))
                 ->header('Cache-Control', 'no-store, private');
         }
 
         $html = cache()->remember(
             "page:{$page->id}:".app()->getLocale(),
             $this->cacheExpiry($page),
-            fn (): string => $this->render($page),
+            fn (): string => $this->renderShared($request, $page),
         );
 
         return response($html);
     }
 
-    private function render(Page $page, bool $preview = false): string
+    private function render(Page $page, bool $preview = false, bool $owner = false): string
     {
         $links = $this->shownLinks($page);
 
@@ -56,7 +66,31 @@ class PublicPageController extends Controller
             // A page that shows nothing is not something to put in a search
             // engine (the sitemap leaves it out for the same reason).
             'noindex' => $preview || ($links->isEmpty() && $page->socialLinks->isEmpty()),
+            // The «Editar» chip of the public footer: the owner's render only.
+            'editUrl' => $owner ? route('dashboard') : null,
         ])->render();
+    }
+
+    /**
+     * The render every visitor shares (cached per page and language). Nothing
+     * of the request that produced it may end up in it: no owner chip, and no
+     * query string — the language links are built from the current URL, so a
+     * first visitor's ?fbclid=… or ?utm_… would be served to everybody for an
+     * hour. The query is set aside while rendering and put back after.
+     */
+    private function renderShared(Request $request, Page $page): string
+    {
+        $query = $request->query->all();
+        $queryString = $request->server->get('QUERY_STRING');
+        $request->query->replace([]);
+        $request->server->set('QUERY_STRING', '');
+
+        try {
+            return $this->render($page);
+        } finally {
+            $request->query->replace($query);
+            $request->server->set('QUERY_STRING', $queryString);
+        }
     }
 
     /**

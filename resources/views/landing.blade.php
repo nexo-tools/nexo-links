@@ -31,6 +31,15 @@
     // The same answers the help center gives, in the same words — the landing
     // does not get a marketing rewrite of them.
     $faqs = array_slice((array) __('help.faqs'), 0, 4);
+
+    // Where the CTAs go (chrome v2, NexoChrome): with Nexo ID on, creating a
+    // page and signing in both start there — never a fixed route('register'),
+    // which the transition mode closes. Signed in, the CTA is the panel.
+    $signedIn = auth()->check();
+    $panelUrl = \App\Support\NexoChrome::panelUrl();
+    $signInUrl = \App\Support\NexoChrome::signInUrl() ?? $panelUrl;
+    $startUrl = $signedIn ? $panelUrl : (\App\Support\NexoChrome::signUpUrl() ?? $signInUrl);
+    $startLabel = $signedIn ? \App\Support\NexoChrome::panelLabel() : __('Create your page');
 @endphp
 
 <x-landing-layout :title="__('Share all your links in one place.')"
@@ -41,8 +50,10 @@
             <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{{ __('Share all your links in one place.') }}</h1>
             <p class="mt-5 max-w-xl text-lg text-muted">{{ __('An open-source link-in-bio page, with visitor analytics that don\'t spy on anyone.') }}</p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <a class="nexo-btn nexo-btn--primary" href="{{ route('register') }}">{{ __('Create your page') }}</a>
-                <a class="nexo-btn nexo-btn--ghost" href="{{ route('login') }}">{{ __('Sign in') }}</a>
+                <a class="nexo-btn nexo-btn--primary" href="{{ $startUrl }}">{{ $startLabel }}</a>
+                @unless ($signedIn)
+                    <a class="nexo-btn nexo-btn--ghost" href="{{ $signInUrl }}">{{ __('Sign in') }}</a>
+                @endunless
             </div>
         </div>
     </section>
@@ -140,7 +151,7 @@
 
     <section data-landing-section="cierre">
         <div class="mx-auto max-w-4xl px-6">
-            <a class="nexo-btn nexo-btn--primary" href="{{ route('register') }}">{{ __('Create your page') }}</a>
+            <a class="nexo-btn nexo-btn--primary" href="{{ $startUrl }}">{{ $startLabel }}</a>
         </div>
     </section>
 </x-landing-layout>

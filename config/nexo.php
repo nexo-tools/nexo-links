@@ -102,8 +102,10 @@ return [
     |--------------------------------------------------------------------------
     |
     | Off by default so a standalone install phones nobody home. When enabled,
-    | resources/js/nexo-beacon.js sendBeacon()s an anonymous pageview to the
-    | Nexo Tools hub (see partials/beacon.blade.php — metas render only when on).
+    | resources/js/nexo-beacon.js posts an anonymous pageview to the Nexo Tools
+    | hub — a fetch without credentials, so no cookie and no CORS preflight
+    | (nexo-ui v2.1; see partials/beacon.blade.php — metas render only when on).
+    | The CSP's connect-src takes the origin of this endpoint (SecurityHeaders).
     |
     */
 
@@ -111,6 +113,23 @@ return [
         'enabled' => (bool) env('NEXO_BEACON_ENABLED', false),
         'endpoint' => (string) env('NEXO_BEACON_ENDPOINT', 'https://nexotools.alvarocdev.com/beacon'),
         'origin' => (string) env('NEXO_BEACON_ORIGIN', 'nexolinks'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Shared chrome (nexo-ui v2)
+    |--------------------------------------------------------------------------
+    |
+    | The panel the wordmark and «Tus enlaces» open with a session, and this
+    | app's own account page (/profile), listed in the account menu and the
+    | phone sheet as «Perfil» (lang nexo.app.account). App\Support\NexoChrome
+    | reads both.
+    |
+    */
+
+    'chrome' => [
+        'panel_route' => 'dashboard',
+        'account_route' => 'profile.edit',
     ],
 
     /*

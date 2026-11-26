@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\NexoSso\NexoAuthMode;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,6 +37,15 @@ class NewPasswordController extends Controller
             'email' => ['required', 'email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
+
+        // Transition: a link mailed before the account was joined to Nexo ID
+        // must not bring the password back — that account signs in with Nexo
+        // ID now. Same answer as an expired link.
+        $sub = User::query()->where('email', (string) $request->input('email'))->value('nexo_id_sub');
+        if (NexoAuthMode::refusesPasswordFor(is_string($sub) ? $sub : null)) {
+            return back()->withInput($request->only('email'))
+                ->withErrors(['email' => __(Password::INVALID_TOKEN)]);
+        }
 
         // Here we will attempt to reset the user's password. If it is successful we
         // will update the password on an actual user model and persist it to the

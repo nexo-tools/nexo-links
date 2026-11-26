@@ -27,11 +27,11 @@ test('public pages pick the visitor browser language', function () {
 
     $this->get('/'.$page->username, ['Accept-Language' => 'es-AR,es;q=0.9'])
         ->assertOk()
-        ->assertSee('Crea la tuya');
+        ->assertSee('Hecho con Nexo Links');
 
     $this->get('/'.$page->username, ['Accept-Language' => 'pt-BR,pt;q=0.9'])
         ->assertOk()
-        ->assertSee('Crie a sua');
+        ->assertSee('Feito com Nexo Links');
 });
 
 test('an explicit choice beats the browser language', function () {
