@@ -12,6 +12,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -45,6 +46,16 @@ return Application::configure(basePath: dirname(__DIR__))
         // domain so they cross every ecosystem tool. Each tool has its own APP_KEY,
         // so they must stay UNencrypted to be readable across tools.
         $middleware->encryptCookies(except: ['nexo-lang', 'nexo-theme']);
+
+        // The language is set before route-model binding, so a 404 from a
+        // missing {link} or {page} (a mistyped or deleted shared link) speaks
+        // the visitor's language, not the default. SetLocale is appended to
+        // the web group, after SubstituteBindings, and binding failed first
+        // (nexo-ui STANDARD «SetLocale antes de SubstituteBindings», F3 2026-11-26).
+        $middleware->prependToPriorityList(
+            before: SubstituteBindings::class,
+            prepend: SetLocale::class,
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Something broke and nobody is watching: this ecosystem has no error

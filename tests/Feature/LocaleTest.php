@@ -64,3 +64,12 @@ test('the language switcher is visible on the landing and dashboard', function (
     $page = Page::factory()->create();
     $this->actingAs($page->user)->get('/dashboard')->assertOk()->assertSee('lang="es"', false);
 });
+
+test('a mistyped or deleted shared link answers its 404 in the visitor language', function () {
+    // SetLocale runs before route-model binding (bootstrap/app.php): a missing
+    // {link} or {page} fails while binding, so with SetLocale after it the 404
+    // came out in the default language whatever the visitor asked for.
+    $this->get('/l/999999?lang=pt')->assertNotFound()->assertSee('<html lang="pt"', false);
+    $this->get('/l/999999', ['Accept-Language' => 'es-AR,es;q=0.9'])->assertNotFound()->assertSee('<html lang="es"', false);
+    $this->get('/report/no-such-page?lang=pt')->assertNotFound()->assertSee('<html lang="pt"', false);
+});
