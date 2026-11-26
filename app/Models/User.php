@@ -34,6 +34,18 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Whether Nexo ID owns this account's identity: it is linked (`nexo_id_sub`)
+     * and this instance signs in through Nexo ID. Name, email and password then
+     * live there — this tool shows them, it does not edit them. A standalone
+     * install (SSO off) has no Nexo ID to send anybody to, so the local account
+     * management stays.
+     */
+    public function managedByNexoId(): bool
+    {
+        return $this->nexo_id_sub !== null && (bool) config('nexo-sso.enabled');
+    }
+
+    /**
      * @return HasOne<Page, $this>
      */
     public function page(): HasOne

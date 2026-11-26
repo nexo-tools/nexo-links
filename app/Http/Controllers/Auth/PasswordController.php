@@ -15,6 +15,10 @@ class PasswordController extends Controller
      */
     public function update(Request $request): RedirectResponse
     {
+        // A Nexo ID account has no password here to change: it signs in with
+        // Nexo ID, which is where its password lives.
+        abort_if($request->user()->managedByNexoId(), 403);
+
         $validated = $request->validateWithBag('updatePassword', [
             'current_password' => ['required', 'current_password'],
             'password' => ['required', Password::defaults(), 'confirmed'],

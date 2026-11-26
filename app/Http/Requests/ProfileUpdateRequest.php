@@ -10,6 +10,15 @@ use Illuminate\Validation\Rule;
 class ProfileUpdateRequest extends FormRequest
 {
     /**
+     * A Nexo ID account changes its name and email in Nexo ID (they come back
+     * here on the next sign-in), never here: a local edit would just drift.
+     */
+    public function authorize(): bool
+    {
+        return ! $this->user()->managedByNexoId();
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>

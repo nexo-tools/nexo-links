@@ -28,6 +28,8 @@ class NexoSsoUserResolver
         // Returning user: match by stable sub, even if the email changed. (AC-LINK-3)
         $user = User::query()->where('nexo_id_sub', $sub)->first();
         if ($user !== null) {
+            $this->refreshFromClaims($user, $claims);
+
             return $user;
         }
 
@@ -64,6 +66,37 @@ class NexoSsoUserResolver
         $user->forceFill(['nexo_id_sub' => $sub])->save();
 
         return $user;
+    }
+
+    /**
+     * nexolinks-specific (H-nexolinks-04): Nexo ID owns a linked account's name
+     * and email — /profile shows them read-only and sends the person to Nexo ID
+     * to change them — so every sign-in brings back what is there now. The email
+     * only moves when the provider vouches for it and no other local account
+     * already uses it (that would be a takeover, not an update).
+     *
+     * @param  array<string, mixed>  $claims
+     */
+    protected function refreshFromClaims(User $user, array $claims): void
+    {
+        $name = trim((string) ($claims['name'] ?? ''));
+        if ($name !== '') {
+            $user->name = mb_substr($name, 0, 255);
+        }
+
+        $email = trim((string) ($claims['email'] ?? ''));
+        if (
+            $email !== ''
+            && ($claims['email_verified'] ?? false) === true
+            && strcasecmp($email, $user->email) !== 0
+            && ! User::query()->where('email', $email)->whereKeyNot($user->getKey())->exists()
+        ) {
+            $user->forceFill(['email' => $email, 'email_verified_at' => now()]);
+        }
+
+        if ($user->isDirty()) {
+            $user->save();
+        }
     }
 
     /**

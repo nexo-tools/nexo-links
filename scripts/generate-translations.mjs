@@ -369,6 +369,40 @@ const nexo = {
             'Tu página está publicada.',
         'public username':
             'nombre de usuario',
+
+        // Profile of a Nexo ID account (H-nexolinks-04) and the profile copy pinned in tuteo: laravel-lang ships it in usted (H-nexolinks-14).
+        'Your account':
+            'Tu cuenta',
+        'You sign in with Nexo ID. Your name, your email and your password are managed there, and :app uses the same ones.':
+            'Entras con Nexo ID. Tu nombre, tu correo y tu contraseña se gestionan ahí, y :app usa los mismos.',
+        'Your Nexo ID account':
+            'Tu cuenta Nexo ID',
+        'What you change there shows up here the next time you sign in.':
+            'Lo que cambies ahí se ve aquí la próxima vez que inicies sesión.',
+        'This deletes your page, your links and your numbers in :app, for good. Your Nexo ID account stays as it is.':
+            'Esto borra para siempre tu página, tus links y tus números en :app. Tu cuenta Nexo ID sigue igual.',
+        'Type :phrase to confirm.':
+            'Escribe :phrase para confirmar.',
+        'Profile Information':
+            'Información del perfil',
+        "Update your account's profile information and email address.":
+            'Actualiza el nombre y el correo de tu cuenta.',
+        'Ensure your account is using a long, random password to stay secure.':
+            'Usa una contraseña larga y aleatoria para mantener tu cuenta segura.',
+        'Current Password':
+            'Contraseña actual',
+        'New Password':
+            'Nueva contraseña',
+        'Delete Account':
+            'Borrar cuenta',
+        'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.':
+            'Cuando borres tu cuenta, todos sus recursos y datos se eliminarán de forma permanente. Antes de borrarla, descarga los datos o la información que quieras conservar.',
+        'Your email address is unverified.':
+            'Tu correo todavía no está verificado.',
+        'Click here to re-send the verification email.':
+            'Haz clic aquí para reenviar el correo de verificación.',
+        'A new verification link has been sent to your email address.':
+            'Te enviamos un nuevo enlace de verificación a tu correo.',
     },
     pt: {
         'If it was not you, write to us now: whoever changed it can already receive everything we send about this account.':
@@ -712,6 +746,40 @@ const nexo = {
             'Sua página está publicada.',
         'public username':
             'nome de usuário',
+
+        // Profile of a Nexo ID account (H-nexolinks-04) and the profile copy pinned in tuteo: laravel-lang ships it in usted (H-nexolinks-14).
+        'Your account':
+            'Sua conta',
+        'You sign in with Nexo ID. Your name, your email and your password are managed there, and :app uses the same ones.':
+            'Você entra com o Nexo ID. Seu nome, seu e-mail e sua senha são gerenciados lá, e o :app usa os mesmos.',
+        'Your Nexo ID account':
+            'Sua conta Nexo ID',
+        'What you change there shows up here the next time you sign in.':
+            'O que você mudar lá aparece aqui na próxima vez que entrar.',
+        'This deletes your page, your links and your numbers in :app, for good. Your Nexo ID account stays as it is.':
+            'Isso apaga para sempre sua página, seus links e seus números no :app. Sua conta Nexo ID continua igual.',
+        'Type :phrase to confirm.':
+            'Digite :phrase para confirmar.',
+        'Profile Information':
+            'Informações do perfil',
+        "Update your account's profile information and email address.":
+            'Atualize o nome e o e-mail da sua conta.',
+        'Ensure your account is using a long, random password to stay secure.':
+            'Use uma senha longa e aleatória para manter sua conta segura.',
+        'Current Password':
+            'Senha atual',
+        'New Password':
+            'Nova senha',
+        'Delete Account':
+            'Excluir conta',
+        'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.':
+            'Quando você excluir sua conta, todos os seus recursos e dados serão apagados para sempre. Antes de excluí-la, baixe os dados ou as informações que quiser manter.',
+        'Your email address is unverified.':
+            'Seu e-mail ainda não foi verificado.',
+        'Click here to re-send the verification email.':
+            'Clique aqui para reenviar o e-mail de verificação.',
+        'A new verification link has been sent to your email address.':
+            'Enviamos um novo link de verificação para o seu e-mail.',
     },
 };
 
