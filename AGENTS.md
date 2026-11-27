@@ -88,6 +88,20 @@ cd ~/dev-environment && docker compose up -d mysql mailpit  # shared services fi
 
 ## Accumulated context
 
+- **2026-11-26** — **nexo-sso-client v2.3** (after the F3 deploy; copied whole, byte-identical to the
+  template outside the adaptation points). `GET /auth/nexo/enter` answers a guest with a page of this origin that
+  jumps to Nexo ID (`resources/views/nexo-sso/handoff.blade.php`: meta refresh + a «Continuar» link that
+  shows after 3 s and goes back through `enter` with `direct=1`, a plain 302 with a state of its own; no
+  script, no stylesheet; `no-store`) instead of a 302. WebKit mishandled that
+  cross-origin redirect inside «atrás» after «Cerrar sesión»: between different sites it stalled; within
+  one site and with COOP it showed Nexo ID's login under this address and CSP, unstyled — the only red
+  of the F3 production e2e. Only an absolute http(s) authorize URL goes into the page (else the friendly
+  «temporarily unavailable»). New strings «Iniciando sesión con Nexo ID…» and «Continuar» (es, pt).
+  AC-ENTER-7 in the template suite; the template README («v2.3») has the why and
+  `alvaro/inbox/experiencia-unificada/f3/safari-atras/` the reproduction and the verification.
+  Here too: `TransitionModeTest` («Crea tu página» → Nexo ID's sign-up) reads the authorize URL with
+  `nexoSsoAuthorizeUrl()` (it read the `Location`). In transition a guest deep link still goes to `/login`;
+  the page is on the way of the switcher's entry and «Crear cuenta».
 - **2026-11-26** — **Unified experience, F3 batch 3: templates v2.2** (`nexo-ui`, `nexo-sso-client`;
   reference consumers nexotools and nexoshort). Every identical file is byte-identical again,
   including the three that carried this app's «Perfil» patch (`NexoChrome`, account menu, sheet:

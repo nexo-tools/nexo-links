@@ -57,6 +57,10 @@ const nexo = {
             'Ahora no',
         'Sign in again':
             'Volver a entrar',
+        'Signing in with Nexo ID…':
+            'Iniciando sesión con Nexo ID…',
+        'Continue':
+            'Continuar',
         'Sign in with the email and password of your :app account. Then you can link it to the Nexo ID :email.':
             'Inicia sesión con el email y la contraseña de tu cuenta de :app. Después podrás unirla al Nexo ID :email.',
         'Soon, sign-in will be only with Nexo ID.':
@@ -538,6 +542,10 @@ const nexo = {
             'Agora não',
         'Sign in again':
             'Entrar de novo',
+        'Signing in with Nexo ID…':
+            'Entrando com o Nexo ID…',
+        'Continue':
+            'Continuar',
         'Sign in with the email and password of your :app account. Then you can link it to the Nexo ID :email.':
             'Entre com o e-mail e a senha da sua conta do :app. Depois você poderá vinculá-la ao Nexo ID :email.',
         'Soon, sign-in will be only with Nexo ID.':

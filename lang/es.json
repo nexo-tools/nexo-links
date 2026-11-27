@@ -792,6 +792,8 @@
     "Nexo ID account": "Cuenta de Nexo ID",
     "Not now": "Ahora no",
     "Sign in again": "Volver a entrar",
+    "Signing in with Nexo ID…": "Iniciando sesión con Nexo ID…",
+    "Continue": "Continuar",
     "Sign in with the email and password of your :app account. Then you can link it to the Nexo ID :email.": "Inicia sesión con el email y la contraseña de tu cuenta de :app. Después podrás unirla al Nexo ID :email.",
     "Soon, sign-in will be only with Nexo ID.": "Pronto se entrará solo con Nexo ID.",
     "That Nexo ID account is already linked to another :app account.": "Esa cuenta de Nexo ID ya está unida a otra cuenta de :app.",

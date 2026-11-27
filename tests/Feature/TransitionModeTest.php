@@ -321,10 +321,10 @@ test('«Crea tu página» → Nexo ID\'s sign-up → «¿Primera vez?» → «Cr
     preg_match('/<a class="nexo-btn nexo-btn--primary" href="([^"]+)">Crea tu página<\/a>/', $html, $cta);
     expect($cta[1] ?? null)->not->toBeNull('The landing has no «Crea tu página».');
 
-    // The tool asks Nexo ID for its sign-up screen, and for the way back.
-    $authorize = $this->get(html_entity_decode($cta[1]));
-    $location = (string) $authorize->headers->get('Location');
-    expect($location)->toStartWith('https://nexoid.test/oauth/authorize?')
+    // The tool asks Nexo ID for its sign-up screen, and for the way back
+    // (since nexo-sso-client v2.3 through the page that jumps there, AC-ENTER-7).
+    $authorize = $this->get(html_entity_decode($cta[1]))->assertOk();
+    expect(nexoSsoAuthorizeUrl($authorize))->toStartWith('https://nexoid.test/oauth/authorize?')
         ->and(nexoSsoAuthorizeQuery($authorize)['prompt'] ?? null)->toBe('create');
 
     // Nexo ID created the account and verified its email; it matches nobody here.
