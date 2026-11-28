@@ -90,10 +90,14 @@ cd ~/dev-environment && docker compose up -d mysql mailpit  # shared services fi
 
 - **2026-11-28** — **The deploy waits for CI** (template `~/alvaro/templates/ci/deploy.yml` and
   `deploy.sh`, copied whole). Push to `main` → CI → if green, `deploy.yml` (`workflow_run` on `CI`)
-  deploys exactly the commit CI tested, only if it is still the tip of `main` (job `tip`); a manual
-  dispatch still deploys the tip of `main` without waiting for CI. `scripts/deploy.sh` does
-  `git fetch` + `git merge --ff-only "${DEPLOY_SHA:-origin/main}"` instead of `git pull`: an older
-  SHA is a no-op, a diverged server tree fails loudly. The CI workflow's `name:` must stay `CI`.
+  deploys exactly the commit CI tested, only if it is still the tip of `main` (first step of the
+  single `deploy` job, which holds `concurrency: production`; if `main` moved on and the tip's CI
+  is already green, it deploys the tip instead); a manual dispatch still deploys the tip of `main`
+  without waiting for CI. `scripts/deploy.sh` does `git fetch` +
+  `git merge --ff-only "${DEPLOY_SHA:-origin/main}"` instead of `git pull`: an older SHA is a no-op;
+  an unknown SHA or a diverged server tree fails before `artisan down` (the app stays up), and a
+  later failure brings the app back up (`trap`, as in nexoevents). The CI workflow's `name:` must
+  stay `CI`.
 - **2026-11-26** — **nexo-sso-client v2.3** (after the F3 deploy; copied whole, byte-identical to the
   template outside the adaptation points). `GET /auth/nexo/enter` answers a guest with a page of this origin that
   jumps to Nexo ID (`resources/views/nexo-sso/handoff.blade.php`: meta refresh + a «Continuar» link that
