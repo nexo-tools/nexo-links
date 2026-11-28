@@ -164,8 +164,14 @@ Then upload `public/build/` if frontend files changed.
 ### Option B — automated with GitHub Actions
 
 `.github/workflows/deploy.yml` builds the assets and deploys over SSH.
-Trigger it manually from the Actions tab. Configure these repository
-secrets first (**Settings → Secrets and variables → Actions**):
+It waits for the tests: a push to `main` runs CI, and only when CI comes out
+green does the deploy start, shipping exactly the commit CI tested (and only
+if it is still the tip of `main`; a newer push deploys itself). On the server,
+`scripts/deploy.sh` fast-forwards to that commit (`git merge --ff-only`), so
+an older SHA is a no-op and a diverged tree fails loudly. It can also be
+dispatched manually from the Actions tab (deploys the tip of `main` without
+waiting for CI). Configure these repository secrets first
+(**Settings → Secrets and variables → Actions**):
 
 | Secret | Example |
 | --- | --- |

@@ -88,6 +88,12 @@ cd ~/dev-environment && docker compose up -d mysql mailpit  # shared services fi
 
 ## Accumulated context
 
+- **2026-11-28** — **The deploy waits for CI** (template `~/alvaro/templates/ci/deploy.yml` and
+  `deploy.sh`, copied whole). Push to `main` → CI → if green, `deploy.yml` (`workflow_run` on `CI`)
+  deploys exactly the commit CI tested, only if it is still the tip of `main` (job `tip`); a manual
+  dispatch still deploys the tip of `main` without waiting for CI. `scripts/deploy.sh` does
+  `git fetch` + `git merge --ff-only "${DEPLOY_SHA:-origin/main}"` instead of `git pull`: an older
+  SHA is a no-op, a diverged server tree fails loudly. The CI workflow's `name:` must stay `CI`.
 - **2026-11-26** — **nexo-sso-client v2.3** (after the F3 deploy; copied whole, byte-identical to the
   template outside the adaptation points). `GET /auth/nexo/enter` answers a guest with a page of this origin that
   jumps to Nexo ID (`resources/views/nexo-sso/handoff.blade.php`: meta refresh + a «Continuar» link that
@@ -294,8 +300,8 @@ cd ~/dev-environment && docker compose up -d mysql mailpit  # shared services fi
   `--no-scripts` + manual `php artisan package:discover`; `storage:link`
   replaced by a manual `ln -s`; Force HTTPS replaces the PHP CSP header →
   `.htaccess` re-asserts it. Deploys: `bash scripts/deploy.sh` over SSH +
-  upload `public/build` (built locally or by the manual-trigger deploy
-  workflow) — no Node on the server.
+  upload `public/build` (built locally or by the deploy workflow, which
+  since 2026-11-28 runs after a green CI on main, or by hand) — no Node on the server.
 - **2026-07-14** — Laravel 13 gotchas hit during development: session
   validation errors are plain arrays (use `assertInvalid`), JSON error
   rendering defaults to `api/*` only (overridden in `bootstrap/app.php`),
